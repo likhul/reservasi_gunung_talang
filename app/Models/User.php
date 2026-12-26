@@ -2,8 +2,9 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -12,37 +13,51 @@ class User extends Authenticatable
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
-    protected $fillable = [
-        'name',
-        'email',
-        'password',
-    ];
+    public const ROLE_PENDAKI = 'pendaki';
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
+    public const ROLE_PETUGAS = 'petugas_pos';
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
+    // role, jalur_id, kode_unik sengaja tidak mass-assignable: ditetapkan sistem, bukan input pengguna.
+    protected $fillable = ['nama', 'email', 'nik', 'no_hp', 'jenis_kelamin', 'password_hash'];
+
+    protected $hidden = ['password_hash', 'remember_token'];
+
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            'password_hash' => 'hashed',
         ];
+    }
+
+    public function getAuthPasswordName(): string
+    {
+        return 'password_hash';
+    }
+
+    public function jalur(): BelongsTo
+    {
+        return $this->belongsTo(Jalur::class);
+    }
+
+    public function reservasi(): HasMany
+    {
+        return $this->hasMany(Reservasi::class, 'pendaki_id');
+    }
+
+    public function keanggotaan(): HasMany
+    {
+        return $this->hasMany(AnggotaPendakian::class);
+    }
+
+    public function isPetugas(): bool
+    {
+        return $this->role === self::ROLE_PETUGAS;
+    }
+
+    /** NIK disamarkan untuk tampilan: hanya 4 digit terakhir. */
+    public function nikSamar(): ?string
+    {
+        return $this->nik ? str_repeat('*', 12).substr($this->nik, -4) : null;
     }
 }

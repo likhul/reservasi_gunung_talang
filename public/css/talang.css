@@ -1,0 +1,1903 @@
+/* ==========================================================================
+   Sistem Reservasi Pendakian Gunung Talang — Design System & Tokens Lokal
+   Arah visual: Modern Outdoor Minimalis (ui-ux-pro-max + antislop-ui DURING)
+   Stack: Bootstrap 5 lokal + Vanilla CSS (tanpa Tailwind/React/CDN/Node)
+   ========================================================================== */
+
+/* Font lokal self-hosted (disediakan pemilik proyek di public/fonts/);
+   jatuh anggun ke system-ui apabila berkas WOFF2 belum ditempatkan. */
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    src: url('../fonts/plus-jakarta-sans-400.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    src: url('../fonts/plus-jakarta-sans-600.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    src: url('../fonts/plus-jakarta-sans-700.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    /* Palet Forest Cream: #092822, #103931, #F7EEE5, #DDC28D, #8CA39D */
+    --gt-pine: #103931;
+    --gt-pine-dark: #092822;
+    --gt-cream: #F7EEE5;
+    --gt-sand: #DDC28D;
+    --gt-sage: #8CA39D;
+    --gt-sage-soft: #E9F0ED;
+    --gt-sage-text: #1E5448;
+    --gt-bg: #FFFFFF;
+    --gt-surface: #FFFFFF;
+    --gt-border: #DFE5E2;
+    --gt-ink: #142622;
+    --gt-muted: #4B5E59;
+
+    --gt-danger: #C1121F;
+    --gt-danger-soft: #FDE8EA;
+    --gt-warning: #B45309;
+    --gt-warning-soft: #FEF3C7;
+    --gt-info: #0B5ED7;
+    --gt-info-soft: #E7F1FF;
+    --gt-neutral-soft: #F1F4F2;
+
+    --gt-radius-card: 10px;
+    --gt-radius-control: 6px;
+    --gt-sidebar-width: 256px;
+    --gt-sidebar-collapsed: 72px;
+
+    --bs-primary: #103931;
+    --bs-primary-rgb: 16, 57, 49;
+    --bs-success: #103931;
+    --bs-success-rgb: 16, 57, 49;
+    --bs-danger: #C1121F;
+    --bs-danger-rgb: 193, 18, 31;
+    --bs-body-bg: var(--gt-bg);
+    --bs-body-color: var(--gt-ink);
+    --bs-border-color: var(--gt-border);
+    --bs-font-sans-serif: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --bs-font-monospace: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+body {
+    background-color: var(--gt-bg);
+    color: var(--gt-ink);
+    font-family: var(--bs-font-sans-serif);
+    font-size: 1rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .gt-heading, .card-header {
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+.gt-prose {
+    max-width: 65ch;
+    line-height: 1.65;
+    text-wrap: pretty;
+}
+
+.gt-mono,
+code {
+    font-family: var(--bs-font-monospace);
+    font-size: 0.92em;
+    letter-spacing: 0.02em;
+}
+
+code {
+    color: var(--gt-pine);
+    background-color: var(--gt-sage-soft);
+    padding: 0.12rem 0.42rem;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+.gt-num {
+    font-variant-numeric: tabular-nums;
+}
+
+.gt-label-micro {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gt-muted);
+}
+
+/* Teks sekunder di atas permukaan hijau gelap (kontras WCAG AA > 7:1, R-25) */
+.gt-text-on-pine {
+    color: rgba(232, 241, 236, 0.84) !important;
+}
+
+/* Permukaan callout semantik tanpa colored left stripe dekoratif (R-01, R-31) */
+.gt-callout-danger {
+    background-color: #FEF2F2;
+    border-color: rgba(193, 18, 31, 0.35);
+}
+
+.gt-callout-warning {
+    background-color: #FFFBEB;
+    border-color: rgba(180, 83, 9, 0.32);
+}
+
+.gt-callout-info {
+    background-color: #EFF6FF;
+    border-color: rgba(11, 94, 215, 0.28);
+}
+
+.gt-callout-pine {
+    background-color: var(--gt-sage-soft);
+    border-color: rgba(27, 67, 50, 0.25);
+}
+
+/* Fokus aksesibel untuk keyboard & affordance kursor (R-32, R-39) */
+a[href],
+button,
+summary,
+select,
+label[for],
+input[type="checkbox"],
+input[type="radio"],
+[role="button"] {
+    cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled,
+.btn.disabled,
+[aria-disabled="true"] {
+    cursor: not-allowed;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--gt-pine);
+    outline-offset: 2px;
+}
+
+/* Kontrol & permukaan dasar (matte/flat) + Micro-interaction Tombol (R-19, R-39) */
+.btn,
+.form-control,
+.form-select {
+    border-radius: var(--gt-radius-control);
+}
+
+.btn {
+    position: relative;
+    transition:
+        background-color 140ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        border-color 140ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        color 140ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 140ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.btn:hover:not(:disabled):not(.disabled) {
+    transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled):not(.disabled) {
+    transform: translateY(0) scale(0.985);
+}
+
+.btn-primary:hover:not(:disabled):not(.disabled),
+.btn-success:hover:not(:disabled):not(.disabled) {
+    box-shadow: 0 4px 12px -4px rgba(20, 51, 38, 0.38);
+}
+
+.btn-danger:hover:not(:disabled):not(.disabled) {
+    box-shadow: 0 4px 12px -4px rgba(193, 18, 31, 0.35);
+}
+
+.btn-light:hover:not(:disabled):not(.disabled) {
+    box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.2);
+}
+
+.btn.is-loading {
+    pointer-events: none;
+    opacity: 0.82;
+}
+
+.btn.is-loading::after {
+    content: '';
+    display: inline-block;
+    width: 0.85em;
+    height: 0.85em;
+    margin-left: 0.5rem;
+    vertical-align: -0.1em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: gt-spin 0.65s linear infinite;
+}
+
+@keyframes gt-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.btn-primary,
+.btn-success {
+    --bs-btn-bg: var(--gt-pine);
+    --bs-btn-border-color: var(--gt-pine);
+    --bs-btn-hover-bg: var(--gt-pine-dark);
+    --bs-btn-hover-border-color: var(--gt-pine-dark);
+    --bs-btn-active-bg: var(--gt-pine-dark);
+    --bs-btn-active-border-color: var(--gt-pine-dark);
+}
+
+.btn-outline-primary,
+.btn-outline-success {
+    --bs-btn-color: var(--gt-pine);
+    --bs-btn-border-color: var(--gt-pine);
+    --bs-btn-hover-bg: var(--gt-pine);
+    --bs-btn-hover-border-color: var(--gt-pine);
+    --bs-btn-active-bg: var(--gt-pine-dark);
+    --bs-btn-active-border-color: var(--gt-pine-dark);
+}
+
+.card,
+.modal-content {
+    border-color: var(--gt-border);
+    border-radius: var(--gt-radius-card);
+    background-color: var(--gt-surface);
+}
+
+.card,
+.gt-jalur-panel,
+.gt-flow-tile,
+.gt-adaptive-item {
+    box-shadow: 0 4px 14px -6px rgba(9, 40, 34, 0.10), 0 1px 3px rgba(9, 40, 34, 0.05);
+    transition:
+        transform 220ms var(--gt-spring),
+        border-color 180ms ease,
+        box-shadow 220ms ease,
+        background-color 180ms ease;
+}
+
+.card:hover,
+.gt-jalur-panel:hover,
+.gt-flow-tile:hover,
+.gt-adaptive-item:hover {
+    border-color: var(--gt-sage);
+    box-shadow: 0 14px 28px -12px rgba(9, 40, 34, 0.22), 0 4px 10px -4px rgba(9, 40, 34, 0.08);
+}
+
+.card-header {
+    border-bottom-color: var(--gt-border);
+    border-top-left-radius: calc(var(--gt-radius-card) - 1px);
+    border-top-right-radius: calc(var(--gt-radius-card) - 1px);
+}
+
+.gt-sos-btn {
+    min-height: 48px;
+}
+
+/* Top Navbar Publik & Pendaki */
+.gt-navbar {
+    background-color: var(--gt-pine-dark);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.gt-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.88);
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 0.45rem 0.95rem;
+    transition: color 140ms ease, background-color 140ms ease;
+}
+
+.gt-navbar .nav-link:hover {
+    color: #FFFFFF;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.gt-navbar .nav-link.active {
+    background-color: #FFFFFF;
+    color: var(--gt-pine-dark) !important;
+}
+
+@media (max-width: 991.98px) {
+    .gt-navbar .navbar-collapse {
+        padding-top: 0.75rem;
+        padding-bottom: 0.5rem;
+    }
+
+    .gt-navbar .navbar-nav {
+        gap: 0.25rem;
+    }
+
+    .gt-navbar .nav-link {
+        padding: 0.65rem 1rem;
+    }
+
+    .gt-navbar .gt-nav-auth {
+        margin-top: 0.75rem;
+        width: 100%;
+    }
+
+    .gt-navbar .gt-nav-auth .nav-item,
+    .gt-navbar .gt-nav-auth .btn {
+        width: 100%;
+        padding: 0.6rem 1rem;
+        border-radius: 10px;
+    }
+}
+
+.gt-brand-elev {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: rgba(232, 241, 236, 0.82);
+    border-left: 1px solid rgba(255, 255, 255, 0.25);
+    padding-left: 0.6rem;
+    line-height: 1;
+}
+
+.gt-copy-btn {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.55rem;
+    line-height: 1.3;
+}
+
+.gt-copy-btn.is-copied {
+    background-color: var(--gt-sage-soft);
+    border-color: var(--gt-sage-text);
+    color: var(--gt-pine);
+}
+
+/* Penanda baris/kartu barang Inventory Log yang sudah diceklis petugas */
+.gt-check-done {
+    background-color: #F2F8F4 !important;
+    border-color: var(--gt-sage-text) !important;
+}
+
+/* Full-Bleed Editorial Hero (Keputusan #1) — <img> lokal + scrim kontras WCAG AA */
+.gt-hero-full {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--gt-pine);
+    color: #FFFFFF;
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+}
+
+.gt-hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    z-index: 0;
+}
+
+.gt-hero-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        100deg,
+        rgba(9, 40, 34, 0.92) 0%,
+        rgba(16, 57, 49, 0.72) 48%,
+        rgba(9, 40, 34, 0.28) 100%
+    );
+}
+
+.gt-hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.gt-hero-lead {
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 58ch;
+}
+
+@media (min-width: 992px) {
+    .gt-hero-full {
+        min-height: 460px;
+    }
+}
+
+.gt-hero-title {
+    font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+}
+
+.gt-hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gt-sand);
+}
+
+/* Surface Bands bergantian untuk halaman publik (anti card-itis) */
+.gt-band-white {
+    background-color: var(--gt-surface);
+    border-bottom: 1px solid var(--gt-border);
+}
+
+.gt-band-stone {
+    background-color: var(--gt-bg);
+}
+
+/* Weather Telemetry Strip (4 parameter utama dengan hairline dividers) */
+.gt-telemetry-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--gt-border);
+    border-bottom: 1px solid var(--gt-border);
+}
+
+.gt-telemetry-cell {
+    padding: 1rem 0.9rem;
+    border-bottom: 1px solid var(--gt-border);
+}
+
+.gt-telemetry-cell:nth-child(odd) {
+    border-right: 1px solid var(--gt-border);
+}
+
+.gt-telemetry-cell:nth-last-child(-n+2) {
+    border-bottom: 0;
+}
+
+@media (min-width: 992px) {
+    .gt-telemetry-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .gt-telemetry-cell {
+        border-bottom: 0;
+        border-right: 1px solid var(--gt-border);
+    }
+
+    .gt-telemetry-cell:last-child {
+        border-right: 0;
+    }
+}
+
+.gt-telemetry-value {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--gt-ink);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.gt-telemetry-compact .gt-telemetry-cell {
+    padding: 0.65rem 0.85rem;
+}
+
+.gt-telemetry-compact .gt-telemetry-value {
+    font-size: 1.25rem;
+}
+
+/* Panel Jalur Terbuka di Halaman Publik (Interactive Card Hover) */
+.gt-jalur-panel {
+    background-color: var(--gt-surface);
+    border: 1px solid var(--gt-border);
+    border-radius: var(--gt-radius-card);
+    padding: 1.5rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition:
+        transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        border-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.gt-jalur-panel:hover,
+.gt-jalur-panel:focus-within {
+    border-color: var(--gt-sage-text);
+    box-shadow: 0 10px 24px -14px rgba(20, 51, 38, 0.28);
+}
+
+/* Mountain Pass — Identitas Pendaki di Dasbor (Keputusan #3) */
+.gt-pass {
+    background-color: var(--gt-pine);
+    color: #FFFFFF;
+    border-radius: var(--gt-radius-card);
+    padding: 1.5rem;
+    border: 1px solid rgba(221, 194, 141, 0.28);
+    box-shadow: 0 8px 22px -10px rgba(9, 40, 34, 0.45);
+    transition:
+        transform 220ms var(--gt-spring),
+        box-shadow 220ms ease,
+        border-color 180ms ease;
+}
+
+.gt-pass:hover {
+    border-color: rgba(221, 194, 141, 0.55);
+    box-shadow: 0 14px 28px -12px rgba(9, 40, 34, 0.55);
+}
+
+.gt-pass-code {
+    font-size: 1.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #FFFFFF;
+}
+
+/* Horizontal Progress Stepper di Detail Reservasi Pendaki (Keputusan #3) */
+.gt-stepper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.9rem 1rem;
+    background-color: var(--gt-surface);
+    border: 1px solid var(--gt-border);
+    border-radius: var(--gt-radius-card);
+}
+
+.gt-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+    color: var(--gt-muted);
+    padding: 0.25rem 0.55rem;
+    border-radius: 6px;
+}
+
+.gt-step-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--gt-border);
+    flex-shrink: 0;
+}
+
+.gt-step.is-done {
+    color: var(--gt-sage-text);
+    font-weight: 600;
+}
+
+.gt-step.is-done .gt-step-dot {
+    background-color: var(--gt-sage-text);
+}
+
+.gt-step.is-current {
+    background-color: var(--gt-sage-soft);
+    color: var(--gt-pine);
+    font-weight: 700;
+}
+
+.gt-step.is-current .gt-step-dot {
+    background-color: var(--gt-pine);
+}
+
+.gt-step.is-warning {
+    background-color: var(--gt-warning-soft);
+    color: var(--gt-warning);
+    font-weight: 700;
+}
+
+.gt-step.is-warning .gt-step-dot {
+    background-color: var(--gt-warning);
+}
+
+.gt-step.is-danger {
+    background-color: var(--gt-danger-soft);
+    color: var(--gt-danger);
+    font-weight: 700;
+}
+
+.gt-step.is-danger .gt-step-dot {
+    background-color: var(--gt-danger);
+}
+
+/* Vertical Activity Timeline untuk seluruh riwayat kronologis (Keputusan #2) */
+.gt-timeline {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 1.4rem;
+}
+
+.gt-timeline::before {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background-color: var(--gt-border);
+}
+
+.gt-timeline-item {
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.gt-timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.gt-timeline-dot {
+    position: absolute;
+    left: -1.4rem;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--gt-muted);
+    border: 2px solid var(--gt-surface);
+}
+
+.gt-timeline-dot.is-positif { background-color: var(--gt-sage-text); }
+.gt-timeline-dot.is-menunggu { background-color: var(--gt-warning); }
+.gt-timeline-dot.is-aktif { background-color: var(--gt-info); }
+.gt-timeline-dot.is-kritis { background-color: var(--gt-danger); }
+
+/* Structured Operational Table (Keputusan #4) */
+.gt-table {
+    margin-bottom: 0;
+}
+
+.gt-table thead th {
+    background-color: var(--gt-bg);
+    color: var(--gt-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--gt-border);
+    padding: 0.7rem 0.85rem;
+    white-space: nowrap;
+}
+
+.gt-table tbody td {
+    padding: 0.75rem 0.85rem;
+    border-bottom: 1px solid var(--gt-border);
+    vertical-align: middle;
+}
+
+.gt-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.gt-table tbody tr:hover {
+    background-color: #FAFBF9;
+}
+
+/* Adaptive List untuk layar mobile < 768px (Keputusan #5) */
+.gt-adaptive-item {
+    background-color: var(--gt-surface);
+    border: 1px solid var(--gt-border);
+    border-radius: var(--gt-radius-card);
+    padding: 0.9rem 1rem;
+    transition:
+        border-color 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        background-color 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.gt-adaptive-item:hover,
+.gt-adaptive-item:focus-within {
+    border-color: var(--gt-sage-text);
+    background-color: #FAFBF9;
+    box-shadow: 0 6px 16px -12px rgba(20, 51, 38, 0.28);
+}
+
+/* Utility card interaktif (hanya untuk kartu aksi/tautan, bukan kartu form statis) */
+.gt-card-interactive {
+    transition:
+        border-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.gt-card-interactive:hover,
+.gt-card-interactive:focus-within {
+    border-color: var(--gt-sage-text);
+    box-shadow: 0 10px 22px -14px rgba(20, 51, 38, 0.26);
+}
+
+/* Empty State terancang */
+.gt-empty-state {
+    text-align: center;
+    padding: 2.25rem 1.25rem;
+    background-color: var(--gt-surface);
+    border: 1px dashed var(--gt-border);
+    border-radius: var(--gt-radius-card);
+    color: var(--gt-muted);
+}
+
+/* Daftar Antrean Piket Petugas (Hierarki Asimetris Keputusan #4) */
+.gt-piket-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.95rem 1.15rem;
+    border-bottom: 1px solid var(--gt-border);
+    border-radius: var(--gt-radius-control);
+    transition:
+        background-color 150ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.gt-piket-row:hover,
+.gt-piket-row:focus-within {
+    background-color: #FAFBF9;
+}
+
+.gt-piket-row:last-child {
+    border-bottom: 0;
+}
+
+/* Skeleton Shimmer Fungsional (hanya saat loading async nyata, R-27 & R-19) */
+.gt-skeleton {
+    display: inline-block;
+    border-radius: 6px;
+    background-color: #E8ECE8;
+    background-image: linear-gradient(
+        90deg,
+        #E8ECE8 0%,
+        #F5F7F5 45%,
+        #E8ECE8 90%
+    );
+    background-size: 200% 100%;
+    animation: gt-shimmer 1.35s linear infinite;
+}
+
+.gt-skeleton-line {
+    display: block;
+    height: 0.85rem;
+    width: 100%;
+}
+
+.gt-skeleton-pill {
+    width: 6.5rem;
+    height: 1rem;
+    vertical-align: middle;
+}
+
+.gt-skeleton-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    min-height: 48px;
+    background-color: var(--gt-surface);
+    border: 1px solid var(--gt-border);
+    border-radius: var(--gt-radius-card);
+}
+
+@keyframes gt-shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Badge Status Terkunci (PRD Bagian 5) */
+.gt-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.25;
+    border-radius: 6px;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.gt-badge-positif {
+    background-color: var(--gt-sage-soft);
+    color: var(--gt-sage-text);
+}
+
+.gt-badge-menunggu {
+    background-color: var(--gt-warning-soft);
+    color: var(--gt-warning);
+}
+
+.gt-badge-aktif {
+    background-color: var(--gt-info-soft);
+    color: var(--gt-info);
+}
+
+.gt-badge-kritis {
+    background-color: var(--gt-danger-soft);
+    color: var(--gt-danger);
+}
+
+.gt-badge-darurat {
+    background-color: var(--gt-danger);
+    color: #FFFFFF;
+}
+
+.gt-badge-netral {
+    background-color: var(--gt-neutral-soft);
+    color: var(--gt-muted);
+}
+
+/* Sidebar Hijau Gelap Panel Petugas Pos */
+.gt-petugas-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+.gt-petugas-main {
+    min-width: 0;
+    width: 100%;
+    flex: 1 1 auto;
+}
+
+.gt-sidebar,
+.gt-sidebar.offcanvas-lg {
+    --bs-offcanvas-bg: var(--gt-pine-dark);
+    --bs-offcanvas-color: #FFFFFF;
+    --bs-offcanvas-width: 280px;
+    background-color: var(--gt-pine-dark) !important;
+    color: #FFFFFF;
+}
+
+.gt-sidebar nav {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.gt-sidebar nav::-webkit-scrollbar {
+    display: none;
+}
+
+.gt-sidebar-group {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(232, 241, 236, 0.75);
+    padding: 0.75rem 0.75rem 0.3rem;
+}
+
+.gt-sidebar-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 6px;
+    color: rgba(255, 255, 255, 0.86);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color 140ms ease, color 140ms ease;
+}
+
+.gt-sidebar-link-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 0;
+}
+
+.gt-sidebar-link:hover {
+    background-color: rgba(255, 255, 255, 0.09);
+    color: #FFFFFF;
+}
+
+.gt-sidebar-link.active {
+    background-color: var(--gt-pine);
+    color: #FFFFFF;
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--gt-sand);
+}
+
+@media (min-width: 992px) {
+    .gt-petugas-shell {
+        flex-direction: row;
+    }
+
+    .gt-sidebar-desktop,
+    .gt-sidebar-desktop.offcanvas-lg {
+        width: var(--gt-sidebar-width);
+        flex: 0 0 var(--gt-sidebar-width);
+        height: 100vh;
+        position: sticky;
+        top: 0;
+        align-self: flex-start;
+        background-color: var(--gt-pine-dark) !important;
+        transition: width 0.2s ease, flex-basis 0.2s ease;
+    }
+
+    .gt-petugas-shell.is-sidebar-collapsed .gt-sidebar-desktop {
+        width: var(--gt-sidebar-collapsed);
+        flex-basis: var(--gt-sidebar-collapsed);
+    }
+
+    .gt-petugas-shell.is-sidebar-collapsed .gt-sidebar-label,
+    .gt-petugas-shell.is-sidebar-collapsed .gt-sidebar-group,
+    .gt-petugas-shell.is-sidebar-collapsed .gt-sidebar-meta {
+        display: none;
+    }
+
+    .gt-petugas-shell.is-sidebar-collapsed .gt-sidebar-link {
+        justify-content: center;
+        padding-left: 0.4rem;
+        padding-right: 0.4rem;
+    }
+
+    .gt-petugas-main {
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .gt-sticky-col {
+        position: sticky;
+        top: 4.5rem;
+    }
+}
+
+/* Area Unggah Berkas Modern (Dropzone + Pratinjau Instan) */
+.gt-dropzone {
+    position: relative;
+    border: 1.5px dashed var(--gt-border);
+    border-radius: var(--gt-radius-card);
+    background-color: var(--gt-bg);
+    padding: 1.1rem 1rem;
+    text-align: center;
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.gt-dropzone:hover,
+.gt-dropzone.is-dragover {
+    border-color: var(--gt-pine);
+    background-color: var(--gt-sage-soft);
+}
+
+.gt-dropzone.has-file {
+    border-style: solid;
+    border-color: var(--gt-sage-text);
+    background-color: var(--gt-surface);
+}
+
+.gt-dropzone-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.gt-dropzone-thumb {
+    max-height: 120px;
+    max-width: 100%;
+    border-radius: 6px;
+    border: 1px solid var(--gt-border);
+    object-fit: contain;
+}
+
+/* QR Code Pemesanan (Pendaki) & Area Kamera Scan QR (Petugas) */
+.gt-qr-box {
+    width: 164px;
+    height: 164px;
+    padding: 8px;
+    background-color: #FFFFFF;
+    border: 1px solid var(--gt-border);
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gt-qr-box svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.gt-qr-video-wrap {
+    min-height: 240px;
+    border: 1.5px dashed var(--gt-border);
+    border-radius: var(--gt-radius-card);
+    background-color: var(--gt-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Strip Alur Resmi Pendakian 01-04 di Beranda Publik */
+.gt-flow-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    border-top: 1px solid var(--gt-border);
+}
+
+.gt-flow-step {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--gt-border);
+}
+
+.gt-flow-num {
+    display: inline-block;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--gt-pine);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    padding-bottom: 0.35rem;
+    border-bottom: 2px solid var(--gt-sand);
+}
+
+@media (min-width: 768px) {
+    .gt-flow-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gt-flow-step {
+        padding: 1.35rem 1.25rem;
+    }
+
+    .gt-flow-step:nth-child(odd) {
+        border-right: 1px solid var(--gt-border);
+        padding-left: 0;
+    }
+
+    .gt-flow-step:nth-child(even) {
+        padding-right: 0;
+    }
+}
+
+@media (min-width: 992px) {
+    .gt-flow-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .gt-flow-step {
+        border-bottom: 0;
+        border-right: 1px solid var(--gt-border);
+        padding: 1.25rem 1.25rem;
+    }
+
+    .gt-flow-step:first-child {
+        padding-left: 0;
+    }
+
+    .gt-flow-step:last-child {
+        border-right: 0;
+        padding-right: 0;
+    }
+}
+
+/* Context Top Bar Panel Petugas (Desktop >= lg) */
+.gt-petugas-topbar {
+    background-color: var(--gt-surface);
+    border-bottom: 1px solid var(--gt-border);
+    padding: 0.65rem 1.5rem;
+}
+
+.gt-petugas-topbar .breadcrumb {
+    margin-bottom: 0;
+    font-size: 0.82rem;
+}
+
+/* Paginasi Bootstrap 5 selaras warna utama */
+.pagination {
+    --bs-pagination-active-bg: var(--gt-pine);
+    --bs-pagination-active-border-color: var(--gt-pine);
+    --bs-pagination-color: var(--gt-pine);
+    --bs-pagination-hover-color: var(--gt-pine-dark);
+}
+
+/* Mode Cetak Bukti / Ringkasan Reservasi (@media print) */
+@media print {
+    body {
+        background-color: #FFFFFF !important;
+        color: #000000 !important;
+    }
+
+    .gt-navbar,
+    .gt-sidebar,
+    .gt-petugas-topbar,
+    footer,
+    .no-print,
+    .btn,
+    .accordion {
+        display: none !important;
+    }
+
+    main.container {
+        max-width: 100% !important;
+        padding: 0 !important;
+    }
+
+    .card {
+        border: 1px solid #CBD5E1 !important;
+        break-inside: avoid;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+    .btn:hover,
+    .btn:active,
+    .card:hover,
+    .card:active,
+    .gt-jalur-panel:hover,
+    .gt-jalur-panel:active,
+    .gt-jalur-panel:focus-within,
+    .gt-flow-tile:hover,
+    .gt-flow-tile:active,
+    .gt-pass:hover,
+    .gt-pass:active,
+    .gt-adaptive-item:hover,
+    .gt-adaptive-item:active,
+    .gt-adaptive-item:focus-within,
+    .gt-card-interactive:hover,
+    .gt-card-interactive:focus-within {
+        transform: none !important;
+    }
+
+    .gt-skeleton {
+        animation: none !important;
+        background-image: none !important;
+    }
+}
+
+
+/* ==========================================================================
+   Mobile-first (Android & iPhone): tap target 44px, tanpa auto-zoom iOS,
+   safe-area notch, dan bottom tab bar pendaki
+   ========================================================================== */
+html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button,
+.btn,
+label,
+select,
+input {
+    touch-action: manipulation;
+}
+
+@media (max-width: 991.98px) {
+    /* 16px mencegah Safari iOS memperbesar layar otomatis saat fokus input */
+    .form-control,
+    .form-control-sm,
+    .form-select,
+    .form-select-sm,
+    textarea {
+        font-size: 16px;
+        min-height: 44px;
+    }
+
+    .btn,
+    .btn-sm {
+        min-height: 44px;
+        padding-top: 0.55rem;
+        padding-bottom: 0.55rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .gt-copy-btn {
+        min-height: 36px;
+        padding: 0.3rem 0.7rem;
+    }
+
+    .form-check-input {
+        width: 1.35rem;
+        height: 1.35rem;
+    }
+
+    .navbar-nav .nav-link {
+        padding-top: 0.7rem;
+        padding-bottom: 0.7rem;
+    }
+
+    .gt-sidebar-link {
+        min-height: 48px;
+    }
+
+    main.container,
+    main.container-fluid {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    h1.h4 {
+        font-size: 1.25rem;
+    }
+
+    .modal-dialog {
+        margin: 0.75rem;
+    }
+
+    .modal-footer .btn {
+        flex: 1 1 0;
+    }
+}
+
+@supports (padding: max(0px)) {
+    .gt-navbar,
+    .gt-petugas-shell > header {
+        padding-left: max(0px, env(safe-area-inset-left));
+        padding-right: max(0px, env(safe-area-inset-right));
+    }
+}
+
+/* Bottom Tab Bar Pendaki (hanya layar < 992px) */
+.gt-tabbar {
+    display: none;
+}
+
+@media (max-width: 991.98px) {
+    body.has-tabbar {
+        padding-bottom: calc(64px + env(safe-area-inset-bottom));
+    }
+
+    .gt-tabbar {
+        display: flex;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1030;
+        background-color: var(--gt-surface);
+        border-top: 1px solid var(--gt-border);
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .gt-tabbar a {
+        flex: 1 1 0;
+        min-height: 56px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--gt-muted);
+        text-decoration: none;
+    }
+
+    .gt-tabbar a.active {
+        color: var(--gt-pine);
+        background-color: var(--gt-sage-soft);
+    }
+}
+
+@media print {
+    .gt-tabbar {
+        display: none !important;
+    }
+}
+
+
+.gt-band-sage {
+    background-color: var(--gt-sage-soft);
+}
+
+.gt-rules-list li {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(27, 67, 50, 0.16);
+    font-size: 0.95rem;
+}
+
+.gt-rules-list li:first-child {
+    padding-top: 0;
+}
+
+.gt-rules-list li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+
+/* Kalender Bulanan Kuota Pendakian di Beranda (Opsi A) */
+.gt-cal-weekdays,
+.gt-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.gt-cal-weekdays {
+    margin-bottom: 6px;
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--gt-muted);
+    text-transform: uppercase;
+}
+
+.gt-cal-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 4px 2px;
+    border-radius: 8px;
+    border: 1px solid var(--gt-border);
+    background-color: var(--gt-surface);
+    color: var(--gt-ink);
+    transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.gt-cal-day.is-open {
+    background-color: #F4F9F6;
+    border-color: rgba(45, 106, 79, 0.25);
+}
+
+.gt-cal-day.is-low {
+    background-color: var(--gt-warning-soft);
+    border-color: rgba(180, 83, 9, 0.35);
+}
+
+.gt-cal-day.is-full {
+    background-color: var(--gt-danger-soft);
+    border-color: rgba(193, 18, 31, 0.32);
+}
+
+.gt-cal-day.is-past {
+    background-color: var(--gt-bg);
+    color: #9AA5B1;
+    opacity: 0.65;
+}
+
+.gt-cal-day.is-today {
+    box-shadow: inset 0 0 0 1.5px var(--gt-pine);
+}
+
+.gt-cal-day.is-selected {
+    background-color: var(--gt-pine);
+    border-color: var(--gt-pine);
+    color: #FFFFFF;
+}
+
+.gt-cal-day.is-selected .gt-cal-quota {
+    color: rgba(232, 241, 236, 0.92);
+}
+
+.gt-cal-num {
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.gt-cal-quota {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--gt-sage-text);
+    line-height: 1.1;
+    margin-top: 2px;
+}
+
+.gt-cal-day.is-low .gt-cal-quota {
+    color: var(--gt-warning);
+}
+
+.gt-cal-day.is-full .gt-cal-quota {
+    color: var(--gt-danger);
+}
+
+.gt-cal-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 4px;
+}
+
+.gt-cal-dot.is-open { background-color: var(--gt-sage-text); }
+.gt-cal-dot.is-low { background-color: var(--gt-warning); }
+.gt-cal-dot.is-full { background-color: var(--gt-danger); }
+
+
+/* Fade-up sekali saat masuk layar (hanya aktif bila JS jalan dan gerak tidak dikurangi) */
+.gt-anim [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 480ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 480ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.gt-anim [data-reveal].is-visible {
+    opacity: 1;
+}
+
+.gt-anim [data-reveal].is-visible:not(:hover):not(:active) {
+    transform: none;
+}
+
+.gt-jalur-thumb {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--gt-border);
+    display: block;
+}
+
+.gt-anim .gt-flow-step[data-reveal]:nth-child(2) { transition-delay: 70ms; }
+.gt-anim .gt-flow-step[data-reveal]:nth-child(3) { transition-delay: 140ms; }
+.gt-anim .gt-flow-step[data-reveal]:nth-child(4) { transition-delay: 210ms; }
+.gt-anim .col-md-6[data-reveal]:nth-child(2) { transition-delay: 90ms; }
+
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+
+/* ==========================================================================
+   Motion lanjutan: Shared Element (View Transitions), Spring, Morph,
+   Stagger, dan Exit Animation (100% CSS + Web API native, tanpa library)
+   ========================================================================== */
+:root {
+    --gt-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --gt-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* 1. Shared Element & Page Exit/Enter (Cross-Document View Transitions API) */
+@view-transition {
+    navigation: auto;
+}
+
+.gt-navbar {
+    view-transition-name: gt-navbar;
+}
+
+.gt-sidebar-desktop {
+    view-transition-name: gt-sidebar;
+}
+
+.gt-tabbar {
+    view-transition-name: gt-tabbar;
+}
+
+::view-transition-old(root) {
+    animation: gt-page-exit 180ms var(--gt-ease-exit) both;
+}
+
+::view-transition-new(root) {
+    animation: gt-page-enter 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes gt-page-exit {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes gt-page-enter {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 2. Spring Physics pada kontrol interaktif, modal, dan tanggal kalender terpilih */
+.btn:hover:not(:disabled):not(.disabled) {
+    transition-timing-function: var(--gt-spring);
+}
+
+.gt-cal-day {
+    transition:
+        transform 260ms var(--gt-spring),
+        border-color 160ms ease,
+        background-color 160ms ease,
+        box-shadow 180ms ease;
+}
+
+.gt-cal-day:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.gt-cal-day.is-selected {
+    transform: scale(1.04);
+    box-shadow: 0 6px 14px -8px rgba(20, 51, 38, 0.45);
+}
+
+.modal.fade .modal-dialog {
+    transform: translateY(12px) scale(0.96);
+    transition: transform 280ms var(--gt-spring), opacity 180ms ease;
+}
+
+.modal.show .modal-dialog {
+    transform: translateY(0) scale(1);
+}
+
+/* 3. Morph halus pada status kontrol, dropzone, dan detail kalender */
+.gt-copy-btn,
+.gt-dropzone,
+.gt-check-done,
+.gt-badge {
+    transition:
+        background-color 220ms ease,
+        border-color 220ms ease,
+        color 220ms ease,
+        padding 240ms var(--gt-spring),
+        border-radius 240ms var(--gt-spring),
+        transform 240ms var(--gt-spring);
+}
+
+.gt-copy-btn.is-copied {
+    transform: scale(1.04);
+}
+
+.gt-dropzone.has-file {
+    border-radius: 12px;
+}
+
+#gt-cal-detail-teks {
+    view-transition-name: gt-cal-detail;
+}
+
+/* 4. Stagger otomatis untuk item anak [data-stagger] & sel kalender */
+.gt-anim [data-stagger] > * {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+        opacity 360ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--gt-stagger, 0ms),
+        transform 420ms var(--gt-spring) var(--gt-stagger, 0ms);
+}
+
+.gt-anim [data-stagger].is-visible > * {
+    opacity: 1;
+    transform: none;
+}
+
+.gt-cal-day.is-stagger-in {
+    animation: gt-cal-pop 280ms var(--gt-spring) var(--gt-stagger, 0ms) both;
+}
+
+@keyframes gt-cal-pop {
+    from { opacity: 0; transform: translateY(6px) scale(0.94); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 5. Exit Animation untuk penghapusan baris dinamis (anggota / barang inventory) */
+.gt-exit {
+    opacity: 0 !important;
+    transform: translateX(-10px) scale(0.98) !important;
+    transition: opacity 180ms var(--gt-ease-exit), transform 180ms var(--gt-ease-exit) !important;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root),
+    ::view-transition-new(root),
+    .gt-cal-day.is-stagger-in {
+        animation: none !important;
+    }
+
+    .gt-anim [data-stagger] > * {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .gt-cal-day.is-selected,
+    .gt-copy-btn.is-copied,
+    .modal.fade .modal-dialog {
+        transform: none !important;
+    }
+}
+
+
+/* Grid 2x2 Alur 01-04 di kolom kanan (RHYTHM asimetris 4:8) */
+.gt-flow-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .gt-flow-split {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.gt-flow-tile {
+    background-color: var(--gt-surface);
+    border: 1px solid var(--gt-border);
+    border-radius: var(--gt-radius-card);
+    padding: 1.15rem 1.25rem;
+}
+
+/* Footer editorial hijau gelap (2 bagian, tanpa template 4 kolom) */
+.gt-footer {
+    background-color: var(--gt-pine-dark);
+    color: #FFFFFF;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.gt-footer-link {
+    color: rgba(232, 241, 236, 0.86);
+    text-decoration: none;
+    transition: color 140ms ease;
+}
+
+.gt-footer-link:hover,
+.gt-footer-link:focus-visible {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
+/* Penyempurnaan responsif layar HP (Android & iPhone <= 575.98px) */
+@media (max-width: 575.98px) {
+    .gt-cal-weekdays,
+    .gt-cal-grid {
+        gap: 4px;
+    }
+
+    .gt-cal-day {
+        min-height: 42px;
+        padding: 3px 1px;
+        border-radius: 6px;
+    }
+
+    .gt-cal-num {
+        font-size: 0.82rem;
+    }
+
+    .gt-cal-quota {
+        font-size: 0.62rem;
+    }
+
+    .btn-sm {
+        min-height: 38px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .table > :not(caption) > * > * {
+        padding: 0.55rem 0.6rem;
+        font-size: 0.875rem;
+    }
+
+    .gt-footer {
+        padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+    }
+
+    .gt-table-anggota th:nth-child(3),
+    .gt-table-anggota td:nth-child(3),
+    .gt-table-anggota th:nth-child(4),
+    .gt-table-anggota td:nth-child(4) {
+        display: none;
+    }
+
+    .gt-piket-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+        padding: 0.9rem;
+    }
+
+    .gt-piket-row .btn {
+        width: 100%;
+    }
+}
+
+.gt-jalur-picker {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+
+.gt-jalur-option {
+    border: 1px solid var(--gt-border);
+    background-color: var(--gt-surface);
+    color: var(--gt-ink);
+    border-radius: var(--gt-radius-control);
+    padding: 0.55rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-align: center;
+    min-height: 42px;
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.gt-jalur-option:hover {
+    border-color: var(--gt-pine);
+}
+
+.gt-jalur-option.is-active {
+    background-color: var(--gt-pine);
+    border-color: var(--gt-pine);
+    color: #FFFFFF;
+}
+
+.gt-cal-head-group,
+.gt-cal-nav-group {
+    width: 100%;
+}
+
+@media (min-width: 992px) {
+    .gt-cal-head-group,
+    .gt-cal-nav-group {
+        width: auto;
+    }
+}
+
+/* Horizontal scroll khusus kartu jalur */
+.gt-jalur-scroll {
+    display: flex;
+    align-items: stretch;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-top: 6px;
+    padding-bottom: 0.75rem;
+    scrollbar-width: thin;
+}
+
+.gt-jalur-scroll > .gt-jalur-panel {
+    flex: 0 0 85%;
+    height: auto;
+    align-self: stretch;
+    scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+    .gt-jalur-scroll > .gt-jalur-panel {
+        flex: 0 0 calc(50% - 0.5rem);
+    }
+}
+
+/* Cuaca kawasan puncak 2-panel (tidak monoton) */
+.gt-weather-panel {
+    display: grid;
+    grid-template-columns: 1fr;
+    border: 1px solid var(--gt-border);
+    border-radius: var(--gt-radius-card);
+    overflow: hidden;
+    background-color: var(--gt-surface);
+    box-shadow: 0 10px 26px -10px rgba(9, 40, 34, 0.14);
+}
+
+@media (min-width: 992px) {
+    .gt-weather-panel {
+        grid-template-columns: 5fr 7fr;
+    }
+}
+
+.gt-weather-hero {
+    background: linear-gradient(155deg, var(--gt-pine-dark) 0%, var(--gt-pine) 100%);
+    color: #FFFFFF;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+}
+
+.gt-weather-metrics {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+.gt-weather-metric {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.95rem 1.25rem;
+    border-bottom: 1px solid var(--gt-border);
+}
+
+.gt-weather-metric-val {
+    white-space: nowrap;
+    flex-shrink: 0;
+    text-align: right;
+}
+
+/* Chip filter horizontal untuk halaman petugas (pengganti select meluber di HP) */
+.gt-filter-chips {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.45rem;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.gt-filter-chips::-webkit-scrollbar {
+    display: none;
+}
+
+.gt-filter-chip {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    padding: 0.42rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--gt-border);
+    background-color: var(--gt-surface);
+    color: var(--gt-ink);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.gt-filter-chip:hover {
+    border-color: var(--gt-pine);
+    color: var(--gt-pine);
+}
+
+.gt-filter-chip.is-active {
+    background-color: var(--gt-pine);
+    border-color: var(--gt-pine);
+    color: #FFFFFF;
+}
+
+.gt-weather-metric:last-child {
+    border-bottom: 0;
+}
+
+.gt-weather-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: var(--gt-sage-soft);
+    color: var(--gt-pine);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}

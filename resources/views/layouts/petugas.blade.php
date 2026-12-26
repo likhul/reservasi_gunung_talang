@@ -2,82 +2,223 @@
 <html lang="id">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#092822">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Panel Petugas Pos — Gunung Talang')</title>
+    <title>@yield('title', 'Panel Petugas Pos | Gunung Talang')</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/talang.css') }}">
+    @livewireStyles
     @stack('styles')
 </head>
-<body class="bg-light d-flex flex-column min-vh-100">
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
-        <div class="container-fluid px-lg-4">
-            <a class="navbar-brand fw-semibold" href="{{ Route::has('petugas.dashboard') ? route('petugas.dashboard') : url('/') }}">
-                Panel Petugas Pos
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarPetugas" aria-controls="navbarPetugas" aria-expanded="false" aria-label="Buka navigasi">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarPetugas">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+<body>
+    <div id="petugas-shell" class="gt-petugas-shell"
+        @if (Route::has('petugas.sos.polling')) data-sos-polling-url="{{ route('petugas.sos.polling') }}" @endif>
+
+        {{-- Top bar mobile (< lg) membuka sidebar sebagai offcanvas --}}
+        <header class="d-lg-none d-flex align-items-center justify-content-between px-3 py-2 gt-sidebar shadow-sm sticky-top">
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-outline-light btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarPetugas" aria-controls="sidebarPetugas" aria-label="Buka menu petugas">
+                    &#9776;
+                </button>
+                <a class="text-white text-decoration-none fw-semibold" href="{{ Route::has('petugas.dashboard') ? route('petugas.dashboard') : url('/') }}">
+                    Panel Petugas Pos
+                </a>
+            </div>
+            @if (Route::has('petugas.sos.index'))
+                <a href="{{ route('petugas.sos.index') }}" class="text-decoration-none d-inline-flex align-items-center gap-1 text-warning small fw-semibold">
+                    <span>SOS</span>
+                    <span class="gt-badge gt-badge-darurat d-none" data-sos-sidebar-badge>0</span>
+                </a>
+            @endif
+        </header>
+
+        {{-- Sidebar hijau gelap: offcanvas di mobile, sticky collapsible di desktop (>= lg) --}}
+        <aside id="sidebarPetugas" class="offcanvas-lg offcanvas-start gt-sidebar gt-sidebar-desktop d-flex flex-column" tabindex="-1" aria-labelledby="sidebarPetugasLabel">
+            <div class="d-flex align-items-center justify-content-between p-3 border-bottom border-white border-opacity-10">
+                <a id="sidebarPetugasLabel" class="text-white text-decoration-none fw-bold gt-sidebar-label" href="{{ Route::has('petugas.dashboard') ? route('petugas.dashboard') : url('/') }}">
+                    Panel Petugas Pos
+                    <div class="small fw-normal gt-text-on-pine">Gunung Talang</div>
+                </a>
+                <button type="button" id="btn-toggle-sidebar" class="btn btn-outline-light btn-sm d-none d-lg-inline-flex" aria-expanded="true" aria-label="Ciutkan atau lebarkan sidebar" title="Ciutkan sidebar">
+                    &#9776;
+                </button>
+                <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebarPetugas" aria-label="Tutup menu"></button>
+            </div>
+
+            <nav class="p-2 flex-grow-1 overflow-auto" aria-label="Navigasi Panel Petugas">
+                <div class="gt-sidebar-group">Utama</div>
+                <ul class="list-unstyled mb-2 d-flex flex-column gap-1">
                     @if (Route::has('petugas.dashboard'))
-                        <li class="nav-item"><a class="nav-link" href="{{ route('petugas.dashboard') }}">Dasbor</a></li>
-                    @endif
-                    @if (Route::has('petugas.reservasi.index'))
-                        <li class="nav-item"><a class="nav-link" href="{{ route('petugas.reservasi.index') }}">Reservasi</a></li>
-                    @endif
-                    @if (Route::has('petugas.dokumen.index'))
-                        <li class="nav-item"><a class="nav-link" href="{{ route('petugas.dokumen.index') }}">Verifikasi Dokumen</a></li>
-                    @endif
-                    @if (Route::has('petugas.pembayaran.index'))
-                        <li class="nav-item"><a class="nav-link" href="{{ route('petugas.pembayaran.index') }}">Pembayaran</a></li>
-                    @endif
-                    @if (Route::has('petugas.pembatalan.index'))
-                        <li class="nav-item"><a class="nav-link" href="{{ route('petugas.pembatalan.index') }}">Pembatalan</a></li>
-                    @endif
-                    @if (Route::has('petugas.kuota.index'))
-                        <li class="nav-item"><a class="nav-link" href="{{ route('petugas.kuota.index') }}">Kuota Jalur</a></li>
+                        <li>
+                            <a class="gt-sidebar-link {{ request()->routeIs('petugas.dashboard') ? 'active' : '' }}" href="{{ route('petugas.dashboard') }}" title="Dasbor">
+                                <span class="gt-sidebar-link-main">
+                                    @include('partials.icon', ['name' => 'dashboard'])
+                                    <span class="gt-sidebar-label">Dasbor</span>
+                                </span>
+                            </a>
+                        </li>
                     @endif
                     @if (Route::has('petugas.sos.index'))
-                        <li class="nav-item"><a class="nav-link text-warning fw-semibold" href="{{ route('petugas.sos.index') }}">Laporan SOS</a></li>
+                        <li>
+                            <a class="gt-sidebar-link {{ request()->routeIs('petugas.sos.*') ? 'active' : '' }}" href="{{ route('petugas.sos.index') }}" title="Laporan SOS">
+                                <span class="gt-sidebar-link-main text-warning">
+                                    @include('partials.icon', ['name' => 'sos'])
+                                    <span class="gt-sidebar-label fw-semibold">Laporan SOS</span>
+                                </span>
+                                <span class="gt-badge gt-badge-darurat d-none" data-sos-sidebar-badge>0</span>
+                            </a>
+                        </li>
                     @endif
+                    @if (Route::has('petugas.scan-qr.index'))
+                        <li>
+                            <a class="gt-sidebar-link {{ request()->routeIs('petugas.scan-qr.*') ? 'active' : '' }}" href="{{ route('petugas.scan-qr.index') }}" title="Scan QR Pos">
+                                <span class="gt-sidebar-link-main">
+                                    @include('partials.icon', ['name' => 'qr'])
+                                    <span class="gt-sidebar-label">Scan QR Pos</span>
+                                </span>
+                            </a>
+                        </li>
+                    @endif
+                </ul>
+
+                <div class="gt-sidebar-group">Operasional Jalur</div>
+                <ul class="list-unstyled mb-2 d-flex flex-column gap-1">
+                    @if (Route::has('petugas.reservasi.index'))
+                        <li>
+                            <a class="gt-sidebar-link {{ request()->routeIs('petugas.reservasi.*', 'petugas.inventory.*') ? 'active' : '' }}" href="{{ route('petugas.reservasi.index') }}" title="Reservasi">
+                                <span class="gt-sidebar-link-main">
+                                    @include('partials.icon', ['name' => 'reservasi'])
+                                    <span class="gt-sidebar-label">Reservasi</span>
+                                </span>
+                            </a>
+                        </li>
+                    @endif
+                    @if (Route::has('petugas.dokumen.index'))
+                        <li>
+                            <a class="gt-sidebar-link {{ request()->routeIs('petugas.dokumen.*') ? 'active' : '' }}" href="{{ route('petugas.dokumen.index') }}" title="Verifikasi Dokumen">
+                                <span class="gt-sidebar-link-main">
+                                    @include('partials.icon', ['name' => 'dokumen'])
+                                    <span class="gt-sidebar-label">Verifikasi Dokumen</span>
+                                </span>
+                            </a>
+                        </li>
+                    @endif
+                    @if (Route::has('petugas.pembayaran.index'))
+                        <li>
+                            <a class="gt-sidebar-link {{ request()->routeIs('petugas.pembayaran.*') ? 'active' : '' }}" href="{{ route('petugas.pembayaran.index') }}" title="Pembayaran">
+                                <span class="gt-sidebar-link-main">
+                                    @include('partials.icon', ['name' => 'pembayaran'])
+                                    <span class="gt-sidebar-label">Pembayaran</span>
+                                </span>
+                            </a>
+                        </li>
+                    @endif
+                    @if (Route::has('petugas.pembatalan.index'))
+                        <li>
+                            <a class="gt-sidebar-link {{ request()->routeIs('petugas.pembatalan.*') ? 'active' : '' }}" href="{{ route('petugas.pembatalan.index') }}" title="Pembatalan">
+                                <span class="gt-sidebar-link-main">
+                                    @include('partials.icon', ['name' => 'pembatalan'])
+                                    <span class="gt-sidebar-label">Pembatalan</span>
+                                </span>
+                            </a>
+                        </li>
+                    @endif
+                    @if (Route::has('petugas.kuota.index'))
+                        <li>
+                            <a class="gt-sidebar-link {{ request()->routeIs('petugas.kuota.*') ? 'active' : '' }}" href="{{ route('petugas.kuota.index') }}" title="Kuota Jalur">
+                                <span class="gt-sidebar-link-main">
+                                    @include('partials.icon', ['name' => 'kuota'])
+                                    <span class="gt-sidebar-label">Kuota Jalur</span>
+                                </span>
+                            </a>
+                        </li>
+                    @endif
+                </ul>
+
+                <div class="gt-sidebar-group">Lintas Basecamp</div>
+                <ul class="list-unstyled mb-0 d-flex flex-column gap-1">
                     @if (Route::has('petugas.cuaca.index'))
-                        <li class="nav-item"><a class="nav-link" href="{{ route('petugas.cuaca.index') }}">Cuaca Manual</a></li>
+                        <li>
+                            <a class="gt-sidebar-link {{ request()->routeIs('petugas.cuaca.*') ? 'active' : '' }}" href="{{ route('petugas.cuaca.index') }}" title="Cuaca Manual">
+                                <span class="gt-sidebar-link-main">
+                                    @include('partials.icon', ['name' => 'cuaca'])
+                                    <span class="gt-sidebar-label">Cuaca Manual</span>
+                                </span>
+                            </a>
+                        </li>
                     @endif
                     @if (Route::has('petugas.statistik.index'))
-                        <li class="nav-item"><a class="nav-link" href="{{ route('petugas.statistik.index') }}">Statistik</a></li>
+                        <li>
+                            <a class="gt-sidebar-link {{ request()->routeIs('petugas.statistik.*') ? 'active' : '' }}" href="{{ route('petugas.statistik.index') }}" title="Statistik Kunjungan">
+                                <span class="gt-sidebar-link-main">
+                                    @include('partials.icon', ['name' => 'statistik'])
+                                    <span class="gt-sidebar-label">Statistik Kunjungan</span>
+                                </span>
+                            </a>
+                        </li>
                     @endif
                 </ul>
-                <ul class="navbar-nav ms-auto">
-                    @auth
-                        <li class="nav-item d-flex align-items-center me-2 text-white-50 small">
-                            Petugas: {{ auth()->user()->nama ?? auth()->user()->name ?? 'Petugas' }}
+            </nav>
+
+            @auth
+                <div class="p-3 border-top border-white border-opacity-10">
+                    <div class="gt-sidebar-meta mb-2">
+                        <div class="small fw-semibold text-white">{{ auth()->user()->nama }}</div>
+                        <div class="small gt-text-on-pine">Jalur {{ auth()->user()->jalur?->nama_jalur ?? '-' }}</div>
+                    </div>
+                    @if (Route::has('logout'))
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="btn btn-outline-light btn-sm w-100">Keluar</button>
+                        </form>
+                    @endif
+                </div>
+            @endauth
+        </aside>
+
+        <div class="gt-petugas-main d-flex flex-column min-vh-100">
+            {{-- Context Top Bar & Breadcrumb Desktop (>= lg) --}}
+            <div class="gt-petugas-topbar d-none d-lg-flex align-items-center justify-content-between gap-3">
+                <nav aria-label="Breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="{{ Route::has('petugas.dashboard') ? route('petugas.dashboard') : url('/') }}" class="text-decoration-none" style="color: var(--gt-pine);">Panel Petugas</a>
                         </li>
-                        @if (Route::has('logout'))
-                            <li class="nav-item">
-                                <form method="POST" action="{{ route('logout') }}" class="d-inline">
-                                    @csrf
-                                    <button type="submit" class="btn btn-outline-light btn-sm">Keluar</button>
-                                </form>
-                            </li>
-                        @endif
+                        <li class="breadcrumb-item active text-muted" aria-current="page">@yield('title', 'Dasbor')</li>
+                    </ol>
+                </nav>
+                <div class="d-flex align-items-center gap-2 small">
+                    @auth
+                        <span class="gt-badge gt-badge-positif">Jalur Tugas: {{ auth()->user()->jalur?->nama_jalur ?? '-' }}</span>
                     @endauth
-                </ul>
+                    <span class="text-muted gt-num">{{ today()->format('d-m-Y') }} WIB</span>
+                </div>
             </div>
-        </div>
-    </nav>
 
-    <main class="container-fluid px-lg-4 py-4 flex-grow-1">
-        @include('partials.alerts')
-        @yield('content')
-    </main>
+            <main class="container-fluid px-3 px-lg-4 py-4 flex-grow-1">
+                @include('partials.alerts')
+                @yield('content')
+            </main>
 
-    <footer class="bg-white border-top py-3 mt-auto">
-        <div class="container-fluid px-lg-4 text-center text-muted small">
-            Panel Operasional Pos Pendakian Gunung Talang
+            <footer class="bg-white border-top py-3 mt-auto">
+                <div class="container-fluid px-3 px-lg-4 text-center text-muted small">
+                    Panel Operasional Pos Pendakian Gunung Talang &middot; Jalur Aia Batumbuk &amp; Bukik Bulek
+                </div>
+            </footer>
         </div>
-    </footer>
+    </div>
+
+    @include('partials.confirm-modal')
 
     <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('js/ui-helpers.js') }}"></script>
+    <script src="{{ asset('vendor/lenis/lenis.min.js') }}"></script>
+    <script src="{{ asset('js/animasi.js') }}"></script>
+    <script src="{{ asset('js/petugas-sidebar.js') }}"></script>
+    <script src="{{ asset('js/sos-polling.js') }}"></script>
+    @livewireScripts
     @stack('scripts')
 </body>
 </html>
