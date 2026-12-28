@@ -26,5 +26,18 @@ class AppServiceProvider extends ServiceProvider
 
         // Widget cuaca dipasang di landing, dasbor pendaki, dan dasbor petugas; data diambil hanya saat widget dirender.
         View::composer('partials.widget-cuaca', fn ($view) => $view->with('cuaca', app(CuacaService::class)->ambilCuacaSaatIni()));
+
+        View::composer('layouts.app', function ($view) {
+            $suhu = null;
+            try {
+                $cuaca = app(CuacaService::class)->ambilCuacaSaatIni();
+                if (isset($cuaca['pendukung'][0]['nilai']) && $cuaca['pendukung'][0]['nilai'] !== null) {
+                    $suhu = $cuaca['pendukung'][0]['nilai'] . ' ' . ($cuaca['pendukung'][0]['satuan'] ?? '°C');
+                }
+            } catch (\Throwable) {
+                $suhu = null;
+            }
+            $view->with('suhuNavbar', $suhu);
+        });
     }
 }

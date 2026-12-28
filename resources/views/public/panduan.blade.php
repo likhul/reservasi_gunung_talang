@@ -21,22 +21,28 @@
         </div>
     </div>
 
-    <ul class="nav nav-pills gap-2 mb-4" id="pusatInfoTabs" role="tablist">
-        <li class="nav-item" role="presentation">
-            <button class="nav-link active fw-semibold" id="tab-alur-btn" data-bs-toggle="pill" data-bs-target="#tab-alur" type="button" role="tab" aria-controls="tab-alur" aria-selected="true">Alur &amp; Ketentuan</button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link fw-semibold" id="tab-perlengkapan-btn" data-bs-toggle="pill" data-bs-target="#tab-perlengkapan" type="button" role="tab" aria-controls="tab-perlengkapan" aria-selected="false">Perlengkapan &amp; Sampah</button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link fw-semibold" id="tab-faq-btn" data-bs-toggle="pill" data-bs-target="#tab-faq" type="button" role="tab" aria-controls="tab-faq" aria-selected="false">FAQ</button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link fw-semibold" id="tab-darurat-btn" data-bs-toggle="pill" data-bs-target="#tab-darurat" type="button" role="tab" aria-controls="tab-darurat" aria-selected="false">Keadaan Darurat (SOS)</button>
-        </li>
-    </ul>
-
-    <div class="tab-content" id="pusatInfoContent">
+    <div class="row g-4 align-items-start">
+        <div class="col-lg-3">
+            <ul class="nav nav-pills flex-lg-column gap-2 gt-tabs-scroll" id="pusatInfoTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active fw-semibold w-100 text-lg-start" id="tab-alur-btn" data-bs-toggle="pill" data-bs-target="#tab-alur" type="button" role="tab" aria-controls="tab-alur" aria-selected="true">Alur &amp; Ketentuan</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link fw-semibold w-100 text-lg-start" id="tab-perlengkapan-btn" data-bs-toggle="pill" data-bs-target="#tab-perlengkapan" type="button" role="tab" aria-controls="tab-perlengkapan" aria-selected="false">Perlengkapan &amp; Sampah</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link fw-semibold w-100 text-lg-start" id="tab-faq-btn" data-bs-toggle="pill" data-bs-target="#tab-faq" type="button" role="tab" aria-controls="tab-faq" aria-selected="false">FAQ</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link fw-semibold w-100 text-lg-start" id="tab-darurat-btn" data-bs-toggle="pill" data-bs-target="#tab-darurat" type="button" role="tab" aria-controls="tab-darurat" aria-selected="false">Keadaan Darurat (SOS)</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link fw-semibold w-100 text-lg-start" id="tab-pengumuman-btn" data-bs-toggle="pill" data-bs-target="#tab-pengumuman" type="button" role="tab" aria-controls="tab-pengumuman" aria-selected="false">Pengumuman Jalur</button>
+                </li>
+            </ul>
+        </div>
+        <div class="col-lg-9">
+            <div class="tab-content" id="pusatInfoContent">
         {{-- Tab 1: Alur & Ketentuan --}}
         <div class="tab-pane fade show active" id="tab-alur" role="tabpanel" aria-labelledby="tab-alur-btn">
             <div class="gt-flow-split mb-4" data-stagger="70">
@@ -67,7 +73,7 @@
                 <div class="card-body small">
                     <ul class="mb-0 ps-3 d-flex flex-column gap-2 text-muted gt-prose">
                         <li><strong class="text-body">Minimal 2 orang</strong> per reservasi dan 1 akun hanya dapat berada pada 1 reservasi aktif di tanggal yang sama lintas jalur.</li>
-                        <li><strong class="text-body">Akta nikah wajib</strong> bagi kelompok tepat 2 orang berbeda jenis kelamin (penolakan ke-1 memberi waktu unggah ulang 12 jam).</li>
+                        <li><strong class="text-body">Akta nikah wajib</strong> bagi kelompok tepat 2 orang berbeda jenis kelamin.</li>
                         <li><strong class="text-body">Batas pembayaran 24 jam</strong> sejak kode bayar diterbitkan.</li>
                         <li><strong class="text-body">Check-out lintas pos</strong> diperbolehkan di Jalur Aia Batumbuk maupun Jalur Bukik Bulek.</li>
                     </ul>
@@ -108,7 +114,9 @@
 
         {{-- Tab 3: FAQ --}}
         <div class="tab-pane fade" id="tab-faq" role="tabpanel" aria-labelledby="tab-faq-btn">
-            <div class="accordion" id="faqAccordion">
+            <div class="row g-3 align-items-start">
+                <div class="col-lg-8">
+                    <div class="accordion" id="faqAccordion">
                 <div class="accordion-item">
                     <h2 class="accordion-header">
                         <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
@@ -117,7 +125,7 @@
                     </h2>
                     <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
                         <div class="accordion-body small text-muted gt-prose">
-                            Setiap calon pendaki wajib mendaftar akun terlebih dahulu untuk mendapatkan <strong>Kode Unik Anggota</strong> di dasbor. Ketua rombongan memasukkan Kode Unik teman-temannya di formulir reservasi (minimal 2 orang termasuk ketua).
+                            Setiap calon pendaki wajib mendaftar akun terlebih dahulu untuk mendapatkan <strong>Kode Unik Anggota</strong> di dashboard. Ketua rombongan memasukkan Kode Unik teman-temannya di formulir reservasi (minimal 2 orang termasuk ketua).
                         </div>
                     </div>
                 </div>
@@ -156,6 +164,18 @@
                             Boleh. Anda dapat memilih jalur naik dan rencana jalur turun yang berbeda saat pengajuan reservasi, serta melakukan check-out di pos basecamp mana pun.
                         </div>
                     </div>
+                    </div>
+                </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card" style="border-color: var(--gt-danger); background-color: var(--gt-danger-soft);">
+                        <div class="card-body small">
+                            <div class="fw-bold text-danger mb-1">Panduan Keadaan Darurat</div>
+                            <p class="text-muted mb-2">Dalam kondisi tersesat, cedera, atau hipotermia selama pendakian aktif, segera gunakan fitur SOS di detail reservasi Anda.</p>
+                            <button type="button" class="btn btn-danger btn-sm rounded-pill w-100 fw-semibold"
+                                onclick="document.getElementById('tab-darurat-btn').click();">Lihat Prosedur SOS</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -189,6 +209,46 @@
                     </section>
                 </div>
             </div>
+        </div>
+        {{-- Tab 5: Pengumuman Jalur --}}
+        <div class="tab-pane fade" id="tab-pengumuman" role="tabpanel" aria-labelledby="tab-pengumuman-btn">
+            @if (isset($pengumumanList) && $pengumumanList->isNotEmpty())
+                <div class="d-flex flex-column gap-3">
+                    @foreach ($pengumumanList as $pg)
+                        <article class="card">
+                            <div class="card-body">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+                                    <div class="small fw-semibold">Jalur {{ $pg->jalur?->nama_jalur ?? '-' }}</div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="gt-badge {{ $pg->status_jalur === 'tutup_sementara' ? 'gt-badge-darurat' : ($pg->status_jalur === 'pembatasan' ? 'gt-badge-menunggu' : 'gt-badge-positif') }}">
+                                            {{ str_replace('_', ' ', $pg->status_jalur) }}
+                                        </span>
+                                        @if ($pg->aktif)
+                                            <span class="gt-badge gt-badge-aktif">Aktif</span>
+                                        @else
+                                            <span class="gt-badge gt-badge-netral">Berakhir</span>
+                                        @endif
+                                    </div>
+                                </div>
+                                <h2 class="h6 fw-bold mb-1">{{ $pg->judul }}</h2>
+                                <p class="small text-muted gt-prose mb-1">{{ $pg->isi }}</p>
+                                <div class="small text-muted gt-num">{{ $pg->created_at?->format('d-m-Y H:i') }} WIB</div>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+            @else
+                <div class="card">
+                    <div class="card-body">
+                        @include('partials.empty-state', [
+                            'judul' => 'Belum ada pengumuman jalur',
+                            'pesan' => 'Saat ini kedua jalur pendakian beroperasi normal tanpa pengumuman khusus.',
+                        ])
+                    </div>
+                </div>
+            @endif
+        </div>
+    </div>
         </div>
     </div>
 @endsection

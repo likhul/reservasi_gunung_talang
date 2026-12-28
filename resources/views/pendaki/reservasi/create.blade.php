@@ -3,9 +3,16 @@
 @section('title', 'Buat Reservasi Pendakian')
 
 @section('content')
-    <div class="mb-4">
+    <div class="mb-3" data-reveal>
+        <div class="gt-label-micro mb-1">Formulir Resmi</div>
         <h1 class="h4 fw-bold mb-1">Pengajuan Reservasi Pendakian</h1>
-        <p class="small text-muted mb-0">Pilih rute dan tambahkan anggota rombongan.</p>
+        <p class="small text-muted mb-0">Pilih rute perjalanan, tambahkan anggota rombongan, dan lengkapi dokumen bila diperlukan.</p>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2 mb-4" role="tablist" aria-label="Tahapan pengajuan reservasi" data-reveal>
+        <button type="button" class="btn btn-sm rounded-pill px-3 fw-semibold btn-primary" data-wizard-tab="1">1. Detail Perjalanan</button>
+        <button type="button" class="btn btn-sm rounded-pill px-3 fw-semibold btn-outline-secondary" data-wizard-tab="2">2. Anggota Rombongan</button>
+        <button type="button" class="btn btn-sm rounded-pill px-3 fw-semibold btn-outline-secondary" data-wizard-tab="3">3. Dokumen &amp; Review</button>
     </div>
 
     <form method="POST" action="{{ route('pendaki.reservasi.store') }}" enctype="multipart/form-data"
@@ -20,7 +27,7 @@
         <div class="row g-4 align-items-start">
             {{-- Kolom Kiri (8 kolom): Input 3 Langkah --}}
             <div class="col-lg-8">
-                <div class="card mb-4">
+                <div class="card mb-4" data-wizard-panel="1">
                     <div class="card-header bg-white fw-semibold">1. Detail Perjalanan</div>
                     <div class="card-body">
                         <div class="row g-3">
@@ -78,10 +85,13 @@
                                 @error('tanggal_pendakian')<div class="invalid-feedback">{{ $message }}</div>@enderror
                             </div>
                         </div>
+                        <div class="d-flex justify-content-end mt-3 pt-3 border-top">
+                            <button type="button" class="btn btn-primary btn-sm rounded-pill px-4 fw-semibold" data-wizard-next="2">Lanjut ke Anggota &rarr;</button>
+                        </div>
                     </div>
                 </div>
 
-                <div class="card mb-4">
+                <div class="card mb-4 d-none" data-wizard-panel="2">
                     <div class="card-header bg-white d-flex justify-content-between align-items-center">
                         <span class="fw-semibold">2. Anggota Rombongan</span>
                         <span class="gt-badge gt-badge-positif"><span id="total-pendaki" class="gt-num">1</span>&nbsp;orang</span>
@@ -123,10 +133,15 @@
                                 @endif
                             @endforeach
                         </div>
+                        <div class="d-flex justify-content-between mt-3 pt-3 border-top">
+                            <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" data-wizard-next="1">&larr; Kembali</button>
+                            <button type="button" class="btn btn-primary btn-sm rounded-pill px-4 fw-semibold" data-wizard-next="3">Lanjut ke Review &rarr;</button>
+                        </div>
                     </div>
                 </div>
 
-                <div class="card mb-4 d-none" id="blok-akta-nikah" style="border-color: var(--gt-warning);">
+                <div class="d-none" data-wizard-panel="3">
+                    <div class="card mb-4 d-none" id="blok-akta-nikah" style="border-color: var(--gt-warning);">
                     <div class="card-header fw-semibold" style="background-color: var(--gt-warning-soft); color: var(--gt-warning);">
                         3. Unggah Akta Nikah (Wajib)
                     </div>
@@ -140,6 +155,14 @@
                             <div class="mt-2 d-none" data-dropzone-preview></div>
                         </div>
                         @error('file_akta_nikah')<div class="small text-danger mt-1">{{ $message }}</div>@enderror
+                    </div>
+                </div>
+                    <div class="card mb-4">
+                        <div class="card-body small">
+                            <div class="fw-semibold mb-1">Siap Mengajukan Reservasi?</div>
+                            <p class="text-muted mb-3">Periksa kembali jalur naik, jalur turun, tanggal, dan daftar anggota pada panel Ringkasan Pengajuan sebelum menekan <strong>Ajukan Reservasi</strong>.</p>
+                            <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" data-wizard-next="2">&larr; Kembali ke Anggota</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -231,6 +254,26 @@
                     other.setAttribute('aria-pressed', aktif ? 'true' : 'false');
                 });
                 select.dispatchEvent(new Event('change', { bubbles: true }));
+            });
+        });
+
+        function tampilkanStepWizard(step) {
+            document.querySelectorAll('[data-wizard-panel]').forEach(function (panel) {
+                panel.classList.toggle('d-none', panel.getAttribute('data-wizard-panel') !== String(step));
+            });
+            document.querySelectorAll('[data-wizard-tab]').forEach(function (tab) {
+                var aktif = tab.getAttribute('data-wizard-tab') === String(step);
+                tab.classList.toggle('btn-primary', aktif);
+                tab.classList.toggle('btn-outline-secondary', !aktif);
+            });
+        }
+        document.querySelectorAll('[data-wizard-tab], [data-wizard-next]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var step = btn.getAttribute('data-wizard-tab') || btn.getAttribute('data-wizard-next');
+                if (step) {
+                    tampilkanStepWizard(step);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
             });
         });
     </script>

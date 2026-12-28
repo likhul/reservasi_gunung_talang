@@ -39,9 +39,9 @@
                     <div class="col-md">
                         <input type="text" name="catatan_penolakan" maxlength="1000" class="form-control form-control-sm" placeholder="Catatan penolakan (wajib jika ditolak)" aria-label="Catatan penolakan">
                     </div>
-                    <div class="col-auto d-flex gap-1">
-                        <button type="submit" name="keputusan" value="setujui" class="btn btn-primary btn-sm">Setujui</button>
-                        <button type="submit" name="keputusan" value="tolak" class="btn btn-danger btn-sm">Tolak</button>
+                    <div class="col-12 col-md-auto d-flex gap-2">
+                        <button type="submit" name="keputusan" value="setujui" class="btn btn-primary btn-sm rounded-pill px-3 flex-grow-1">Setujui</button>
+                        <button type="submit" name="keputusan" value="tolak" class="btn btn-danger btn-sm rounded-pill px-3 flex-grow-1">Tolak</button>
                     </div>
                 </form>
             </div>

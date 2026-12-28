@@ -5,7 +5,6 @@
 @section('content')
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <h1 class="h4 fw-bold mb-0">Riwayat Reservasi Saya</h1>
-        <a href="{{ route('pendaki.reservasi.create') }}" class="btn btn-primary btn-sm">Buat Reservasi</a>
     </div>
 
     @if ($reservasi->isEmpty())

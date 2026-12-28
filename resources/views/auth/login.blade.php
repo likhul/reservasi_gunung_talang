@@ -1,15 +1,20 @@
 @extends('layouts.app')
 
-@section('title', 'Masuk')
+@section('title', 'Masuk Pendaki')
 
 @section('content')
-    <div class="row justify-content-center py-2">
-        <div class="col-md-6 col-lg-5">
-            <div class="card">
-                <div class="card-body p-4">
+    <div class="row justify-content-center py-3">
+        <div class="col-lg-9 col-xl-8">
+            <div class="gt-auth-split" data-reveal>
+                <div class="gt-auth-aside">
+                    <img src="{{ asset('images/hero-gunung-talang.jpg') }}" alt="Gunung Talang Sumatera Barat">
+                    <div class="gt-auth-aside-body">
+                        <div class="gt-hero-eyebrow mb-1">2.597 MDPL</div>
+                        <h2 class="h4 fw-bold mb-1">Selamat Datang Kembali</h2>
+                    </div>
+                </div>
+                <div class="p-4 p-lg-5 bg-white">
                     <h1 class="h4 fw-bold mb-1">Masuk Pendaki</h1>
-                    <p class="small text-muted mb-4">Masuk dengan akun pendaki Anda untuk mengajukan dan memantau reservasi.</p>
-
                     <form method="POST" action="{{ route('login') }}" novalidate>
                         @csrf
                         <div class="mb-3">
@@ -25,10 +30,10 @@
                                 @error('password')<div class="invalid-feedback">{{ $message }}</div>@enderror
                             </div>
                         </div>
-                        <button type="submit" class="btn btn-primary w-100 fw-semibold">Masuk</button>
+                        <button type="submit" class="btn btn-primary w-100 rounded-pill py-2 fw-semibold">Masuk &rarr;</button>
                     </form>
 
-                    <p class="small text-muted text-center mt-3 mb-0">
+                    <p class="small text-muted text-center mt-4 mb-0">
                         Belum punya akun pendaki? <a href="{{ route('register') }}" class="fw-semibold" style="color: var(--gt-pine);">Daftar di sini</a>.
                     </p>
                 </div>

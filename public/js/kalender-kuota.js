@@ -48,6 +48,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 detailTeks.textContent = `${tglLabel} · Jalur ${dataTerakhir.nama_jalur}: ${item.terpakai} pendaki terdaftar, sisa ${item.sisa} / ${item.efektif}`;
             }
 
+            const elTgl = document.getElementById('gt-cal-tgl');
+            const elEfektif = document.getElementById('gt-cal-efektif');
+            const elTerpakai = document.getElementById('gt-cal-terpakai');
+            const elSisa = document.getElementById('gt-cal-sisa');
+            if (elTgl) elTgl.textContent = tglLabel;
+            if (elEfektif) elEfektif.textContent = `${item.efektif} orang`;
+            if (elTerpakai) elTerpakai.textContent = `${item.terpakai} orang`;
+            if (elSisa) elSisa.textContent = `${item.sisa} orang`;
+
             if (detailCta) {
                 if (item.lewat || item.sisa <= 0 || !pesanUrl) {
                     detailCta.classList.add('d-none');

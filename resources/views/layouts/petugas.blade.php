@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#092822">
+    <meta name="theme-color" content="#143326">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Panel Petugas Pos | Gunung Talang')</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
@@ -12,7 +12,7 @@
     @livewireStyles
     @stack('styles')
 </head>
-<body>
+<body class="has-tabbar">
     <div id="petugas-shell" class="gt-petugas-shell"
         @if (Route::has('petugas.sos.polling')) data-sos-polling-url="{{ route('petugas.sos.polling') }}" @endif>
 
@@ -52,10 +52,10 @@
                 <ul class="list-unstyled mb-2 d-flex flex-column gap-1">
                     @if (Route::has('petugas.dashboard'))
                         <li>
-                            <a class="gt-sidebar-link {{ request()->routeIs('petugas.dashboard') ? 'active' : '' }}" href="{{ route('petugas.dashboard') }}" title="Dasbor">
+                            <a class="gt-sidebar-link {{ request()->routeIs('petugas.dashboard') ? 'active' : '' }}" href="{{ route('petugas.dashboard') }}" title="Dashboard">
                                 <span class="gt-sidebar-link-main">
                                     @include('partials.icon', ['name' => 'dashboard'])
-                                    <span class="gt-sidebar-label">Dasbor</span>
+                                    <span class="gt-sidebar-label">Dashboard</span>
                                 </span>
                             </a>
                         </li>
@@ -186,7 +186,7 @@
                         <li class="breadcrumb-item">
                             <a href="{{ Route::has('petugas.dashboard') ? route('petugas.dashboard') : url('/') }}" class="text-decoration-none" style="color: var(--gt-pine);">Panel Petugas</a>
                         </li>
-                        <li class="breadcrumb-item active text-muted" aria-current="page">@yield('title', 'Dasbor')</li>
+                        <li class="breadcrumb-item active text-muted" aria-current="page">@yield('title', 'Dashboard')</li>
                     </ol>
                 </nav>
                 <div class="d-flex align-items-center gap-2 small">
@@ -201,14 +201,40 @@
                 @include('partials.alerts')
                 @yield('content')
             </main>
-
-            <footer class="bg-white border-top py-3 mt-auto">
-                <div class="container-fluid px-3 px-lg-4 text-center text-muted small">
-                    Panel Operasional Pos Pendakian Gunung Talang &middot; Jalur Aia Batumbuk &amp; Bukik Bulek
-                </div>
-            </footer>
         </div>
     </div>
+
+    <nav class="gt-tabbar no-print" aria-label="Navigasi cepat petugas">
+        @if (Route::has('petugas.dashboard'))
+            <a href="{{ route('petugas.dashboard') }}" class="{{ request()->routeIs('petugas.dashboard') ? 'active' : '' }}">
+                @include('partials.icon', ['name' => 'dashboard', 'size' => 20])
+                <span>Dashboard</span>
+            </a>
+        @endif
+        @if (Route::has('petugas.reservasi.index'))
+            <a href="{{ route('petugas.reservasi.index') }}" class="{{ request()->routeIs('petugas.reservasi.*') ? 'active' : '' }}">
+                @include('partials.icon', ['name' => 'reservasi', 'size' => 20])
+                <span>Reservasi</span>
+            </a>
+        @endif
+        @if (Route::has('petugas.scan-qr.index'))
+            <a href="{{ route('petugas.scan-qr.index') }}" class="{{ request()->routeIs('petugas.scan-qr.*') ? 'active' : '' }}">
+                @include('partials.icon', ['name' => 'qr', 'size' => 20])
+                <span>Scan QR</span>
+            </a>
+        @endif
+        @if (Route::has('petugas.sos.index'))
+            <a href="{{ route('petugas.sos.index') }}" class="{{ request()->routeIs('petugas.sos.*') ? 'active' : '' }}">
+                @include('partials.icon', ['name' => 'sos', 'size' => 20])
+                <span>SOS</span>
+                <span class="gt-badge gt-badge-darurat gt-tabbar-badge d-none" data-sos-sidebar-badge>0</span>
+            </a>
+        @endif
+        <button type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarPetugas" aria-controls="sidebarPetugas" aria-label="Buka semua menu petugas">
+            @include('partials.icon', ['name' => 'dokumen', 'size' => 20])
+            <span>Menu</span>
+        </button>
+    </nav>
 
     @include('partials.confirm-modal')
 

@@ -191,8 +191,9 @@ class CuacaService
                 'longitude' => config('cuaca.lon'),
                 'elevation' => config('cuaca.elevation'),
                 'current' => 'temperature_2m,precipitation,weather_code,wind_speed_10m,wind_gusts_10m',
-                'hourly' => 'precipitation_probability',
-                'forecast_days' => 1,
+                'hourly' => 'temperature_2m,precipitation_probability,weather_code',
+                'daily' => 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',
+                'forecast_days' => 4,
                 'timezone' => 'Asia/Jakarta',
             ]);
         } catch (Throwable) {
@@ -222,7 +223,40 @@ class CuacaService
         }
 
         $jam = substr((string) ($c['time'] ?? ''), 0, 13).':00';
-        $idx = array_search($jam, $res->json('hourly.time') ?? [], true);
+        $hourlyTimes = $res->json('hourly.time') ?? [];
+        $hourlyTemps = $res->json('hourly.temperature_2m') ?? [];
+        $hourlyProbs = $res->json('hourly.precipitation_probability') ?? [];
+        $hourlyCodes = $res->json('hourly.weather_code') ?? [];
+        $idx = array_search($jam, $hourlyTimes, true);
+
+        $mulaiJam = $idx === false ? 0 : $idx;
+        $prakiraanJam = [];
+        for ($i = $mulaiJam; $i < min(count($hourlyTimes), $mulaiJam + 24); $i++) {
+            $kode = isset($hourlyCodes[$i]) ? (int) $hourlyCodes[$i] : null;
+            $prakiraanJam[] = [
+                'jam' => substr((string) $hourlyTimes[$i], 11, 5),
+                'suhu' => $hourlyTemps[$i] ?? null,
+                'peluang_hujan' => $hourlyProbs[$i] ?? null,
+                'kondisi' => $kode !== null ? (self::KODE_WMO[$kode] ?? '-') : '-',
+            ];
+        }
+
+        $dailyTimes = $res->json('daily.time') ?? [];
+        $dailyCodes = $res->json('daily.weather_code') ?? [];
+        $dailyMax = $res->json('daily.temperature_2m_max') ?? [];
+        $dailyMin = $res->json('daily.temperature_2m_min') ?? [];
+        $dailyProb = $res->json('daily.precipitation_probability_max') ?? [];
+        $prakiraanHarian = [];
+        for ($i = 1; $i < min(count($dailyTimes), 4); $i++) {
+            $kode = isset($dailyCodes[$i]) ? (int) $dailyCodes[$i] : null;
+            $prakiraanHarian[] = [
+                'tanggal' => (string) $dailyTimes[$i],
+                'suhu_min' => $dailyMin[$i] ?? null,
+                'suhu_max' => $dailyMax[$i] ?? null,
+                'peluang_hujan' => $dailyProb[$i] ?? null,
+                'kondisi' => $kode !== null ? (self::KODE_WMO[$kode] ?? '-') : '-',
+            ];
+        }
 
         $hasil = [
             'precipitation' => $c['precipitation'],
@@ -230,7 +264,9 @@ class CuacaService
             'weather_code' => (int) $c['weather_code'],
             'wind_gusts_10m' => $c['wind_gusts_10m'],
             'temperature_2m' => $c['temperature_2m'] ?? null,
-            'precipitation_probability' => $idx === false ? null : ($res->json('hourly.precipitation_probability')[$idx] ?? null),
+            'precipitation_probability' => $idx === false ? null : ($hourlyProbs[$idx] ?? null),
+            'prakiraan_jam' => $prakiraanJam,
+            'prakiraan_harian' => $prakiraanHarian,
             'fetched_at' => now()->toIso8601String(),
         ];
 
@@ -257,7 +293,13 @@ class CuacaService
             $pendukung[] = ['label' => $label, 'satuan' => $satuan, 'nilai' => $data[$kunci]];
         }
 
-        return ['utama' => $utama, 'pendukung' => $pendukung, 'diperbarui' => $data['fetched_at']];
+        return [
+            'utama' => $utama,
+            'pendukung' => $pendukung,
+            'prakiraan_jam' => $data['prakiraan_jam'] ?? [],
+            'prakiraan_harian' => $data['prakiraan_harian'] ?? [],
+            'diperbarui' => $data['fetched_at'],
+        ];
     }
 
     private function catatan(): array

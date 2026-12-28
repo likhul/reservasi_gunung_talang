@@ -34,18 +34,27 @@ class BerandaController extends Controller
             'sedang_mendaki' => AnggotaPendakian::where('status_kehadiran', 'hadir')
                 ->whereHas('reservasi', fn ($q) => $q->where('status', 'pendakian_aktif'))
                 ->count(),
-            'terjadwal_hari_ini' => (int) Reservasi::whereDate('tanggal_pendakian', $hariIni)
-                ->whereIn('status', ['lunas', 'pendakian_aktif'])
-                ->sum('jumlah_pendaki'),
-            'selesai_mendaki' => AnggotaPendakian::where('status_kehadiran', 'sudah_checkout')->count(),
+            'wni' => AnggotaPendakian::whereIn('status_kehadiran', ['hadir', 'sudah_checkout'])
+                ->whereHas('user', fn ($q) => $q->where('kewarganegaraan', 'WNI'))
+                ->count(),
+            'wna' => AnggotaPendakian::whereIn('status_kehadiran', ['hadir', 'sudah_checkout'])
+                ->whereHas('user', fn ($q) => $q->where('kewarganegaraan', 'WNA'))
+                ->count(),
         ];
 
-        return view('public.landing', compact('jalur', 'kondisiPendakian'));
+        $cuaca = app(\App\Services\CuacaService::class)->ambilCuacaSaatIni();
+
+        return view('public.landing', compact('jalur', 'kondisiPendakian', 'cuaca'));
     }
 
     public function panduan()
     {
-        return view('public.panduan');
+        $pengumumanList = \App\Models\PengumumanJalur::with('jalur')
+            ->latest('id')
+            ->limit(20)
+            ->get();
+
+        return view('public.panduan', compact('pengumumanList'));
     }
 
     public function showJalur(Jalur $jalur)

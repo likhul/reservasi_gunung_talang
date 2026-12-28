@@ -83,6 +83,7 @@ class ReservasiController extends Controller
             'jalurTurun',
             'pendaki',
             'anggota.checkoutJalur',
+            'anggota.user',
             'dokumen' => fn ($q) => $q->orderBy('percobaan_ke'),
             'pembayaran' => fn ($q) => $q->orderBy('id'),
             'pengajuanPembatalan' => fn ($q) => $q->latest('id'),
@@ -235,7 +236,12 @@ class ReservasiController extends Controller
     {
         $this->expiry->bersihkan();
 
-        $query = Reservasi::with(['jalurNaik', 'jalurTurun', 'pendaki'])->latest('id');
+        $jalurId = $request->user()->jalur_id;
+        $query = Reservasi::with(['jalurNaik', 'jalurTurun', 'pendaki'])
+            ->where(fn ($q) => $q
+                ->where('jalur_naik_id', $jalurId)
+                ->orWhere('jalur_turun_id', $jalurId))
+            ->latest('id');
 
         if ($request->filled('jalur_naik_id')) {
             $query->where('jalur_naik_id', $request->integer('jalur_naik_id'));
@@ -268,6 +274,7 @@ class ReservasiController extends Controller
             'jalurTurun',
             'pendaki',
             'anggota.checkoutJalur',
+            'anggota.user',
             'dokumen' => fn ($q) => $q->orderBy('percobaan_ke'),
             'pembayaran' => fn ($q) => $q->orderBy('id'),
             'pengajuanPembatalan' => fn ($q) => $q->latest('id'),

@@ -15,9 +15,9 @@
                     <div class="d-flex flex-wrap justify-content-center gap-2">
                         @auth
                             @if (auth()->user()->isPetugas() && Route::has('petugas.dashboard'))
-                                <a href="{{ route('petugas.dashboard') }}" class="btn btn-primary btn-sm px-3">Buka Dasbor Petugas</a>
+                                <a href="{{ route('petugas.dashboard') }}" class="btn btn-primary btn-sm px-3">Buka Dashboard Petugas</a>
                             @elseif (Route::has('pendaki.dashboard'))
-                                <a href="{{ route('pendaki.dashboard') }}" class="btn btn-primary btn-sm px-3">Buka Dasbor Pendaki</a>
+                                <a href="{{ route('pendaki.dashboard') }}" class="btn btn-primary btn-sm px-3">Buka Dashboard Pendaki</a>
                             @endif
                         @else
                             @if (Route::has('login'))

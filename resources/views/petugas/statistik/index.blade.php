@@ -51,16 +51,18 @@
                         </tr>
                     @endforeach
                 </tbody>
-                <tfoot class="table-light fw-semibold">
-                    <tr>
-                        <td>Total Kedua Jalur</td>
-                        <td class="gt-num">{{ $total['total_reservasi'] }}</td>
-                        <td class="gt-num">{{ $total['total_pendaki_terdaftar'] }}</td>
-                        <td class="gt-num">{{ $total['total_pendaki_hadir'] }}</td>
-                        <td class="gt-num">{{ $total['total_selesai'] }}</td>
-                        <td class="gt-num">{{ $total['total_dibatalkan'] }}</td>
-                    </tr>
-                </tfoot>
+                @if ($ringkasan->count() > 1)
+                    <tfoot class="table-light fw-semibold">
+                        <tr>
+                            <td>Total Kedua Jalur</td>
+                            <td class="gt-num">{{ $total['total_reservasi'] }}</td>
+                            <td class="gt-num">{{ $total['total_pendaki_terdaftar'] }}</td>
+                            <td class="gt-num">{{ $total['total_pendaki_hadir'] }}</td>
+                            <td class="gt-num">{{ $total['total_selesai'] }}</td>
+                            <td class="gt-num">{{ $total['total_dibatalkan'] }}</td>
+                        </tr>
+                    </tfoot>
+                @endif
             </table>
         </div>
     </div>
@@ -79,15 +81,17 @@
                 </div>
             </div>
         @endforeach
-        <div class="gt-adaptive-item" style="background-color: var(--gt-sage-soft);">
-            <div class="fw-bold mb-2" style="color: var(--gt-pine);">Total Kedua Jalur</div>
-            <div class="row g-2 small">
-                <div class="col-6">Non-Batal: <strong class="gt-num">{{ $total['total_reservasi'] }}</strong></div>
-                <div class="col-6">Terdaftar: <strong class="gt-num">{{ $total['total_pendaki_terdaftar'] }}</strong></div>
-                <div class="col-6">Aktual Hadir: <strong class="gt-num">{{ $total['total_pendaki_hadir'] }}</strong></div>
-                <div class="col-6">Selesai: <strong class="gt-num">{{ $total['total_selesai'] }}</strong></div>
-                <div class="col-12 text-muted">Dibatalkan: <strong class="gt-num">{{ $total['total_dibatalkan'] }}</strong></div>
+        @if ($ringkasan->count() > 1)
+            <div class="gt-adaptive-item" style="background-color: var(--gt-sage-soft);">
+                <div class="fw-bold mb-2" style="color: var(--gt-pine);">Total Kedua Jalur</div>
+                <div class="row g-2 small">
+                    <div class="col-6">Non-Batal: <strong class="gt-num">{{ $total['total_reservasi'] }}</strong></div>
+                    <div class="col-6">Terdaftar: <strong class="gt-num">{{ $total['total_pendaki_terdaftar'] }}</strong></div>
+                    <div class="col-6">Aktual Hadir: <strong class="gt-num">{{ $total['total_pendaki_hadir'] }}</strong></div>
+                    <div class="col-6">Selesai: <strong class="gt-num">{{ $total['total_selesai'] }}</strong></div>
+                    <div class="col-12 text-muted">Dibatalkan: <strong class="gt-num">{{ $total['total_dibatalkan'] }}</strong></div>
+                </div>
             </div>
-        </div>
+        @endif
     </div>
 @endsection

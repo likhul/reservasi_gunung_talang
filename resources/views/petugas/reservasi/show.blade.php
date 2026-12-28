@@ -67,14 +67,28 @@
         <div class="card-header bg-white fw-semibold">Anggota Rombongan</div>
         <div class="table-responsive">
             <table class="table gt-table align-middle mb-0">
-                <thead><tr><th>Nama</th><th>Kode Unik</th><th>Jenis Kelamin</th><th>Peran</th><th>Kehadiran</th></tr></thead>
+                <thead><tr><th>Nama</th><th>Kode Unik</th><th>Identitas</th><th>Kontak Darurat</th><th>Kehadiran</th></tr></thead>
                 <tbody>
                     @foreach ($reservasi->anggota as $a)
+                        @php $u = $a->user; @endphp
                         <tr>
-                            <td class="fw-semibold">{{ $a->nama }}</td>
+                            <td>
+                                <div class="fw-semibold">{{ $a->nama }}</div>
+                                <div class="small text-muted">{{ $a->is_ketua_kelompok ? 'Ketua' : 'Anggota' }} &middot; {{ $a->jenis_kelamin === 'L' ? 'L' : 'P' }}</div>
+                            </td>
                             <td><code class="gt-mono">{{ $a->kode_unik }}</code></td>
-                            <td>{{ $a->jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan' }}</td>
-                            <td>{{ $a->is_ketua_kelompok ? 'Ketua' : 'Anggota' }}</td>
+                            <td class="small">
+                                @if ($u)
+                                    <div class="gt-mono">{{ $u->kewarganegaraan ?? 'WNI' }} &middot; {{ $u->jenis_identitas ?? 'KTP' }}</div>
+                                    <div class="gt-mono text-muted">{{ $u->nik }}</div>
+                                    @if ($u->file_identitas)
+                                        <a href="{{ route('berkas.identitas-anggota', [$reservasi, $a]) }}" target="_blank" class="btn btn-outline-primary btn-sm rounded-pill mt-1">Lihat Identitas</a>
+                                    @endif
+                                @else
+                                    -
+                                @endif
+                            </td>
+                            <td class="small gt-num">{{ $u?->no_hp_darurat ?? '-' }}</td>
                             <td>@include('partials.status-badge', ['status' => $a->status_kehadiran])</td>
                         </tr>
                     @endforeach

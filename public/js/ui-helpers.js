@@ -90,6 +90,18 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // 4. Visual feedback saat submit form POST (spinner mini & cegah klik ganda)
+    document.querySelectorAll('form[method="POST"], form[method="post"]').forEach((form) => {
+        form.addEventListener('submit', (e) => {
+            if (e.defaultPrevented || form.dataset.noLoading === '1') return;
+            const btn = e.submitter || form.querySelector('button[type="submit"]');
+            if (!btn || btn.classList.contains('is-submitting')) return;
+            if (!form.checkValidity()) return;
+            // Beri kesempatan nama/value button submit terkirim sebelum dinonaktifkan secara visual.
+            setTimeout(() => btn.classList.add('is-submitting'), 0);
+        });
+    });
+
     // 4. Area Unggah Berkas Modern (Dropzone + Pratinjau Instan)
     function formatUkuran(bytes) {
         if (bytes < 1024) return `${bytes} B`;

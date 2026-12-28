@@ -3,9 +3,17 @@
 @section('title', 'Penanganan SOS #' . $laporan->id)
 
 @section('content')
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <h1 class="h4 fw-bold mb-0 text-danger">Penanganan Laporan SOS #{{ $laporan->id }}</h1>
-        <a href="{{ route('petugas.sos.index') }}" class="btn btn-outline-secondary btn-sm">Kembali ke Daftar SOS</a>
+    @php
+        $sosAktif = in_array($laporan->status, ['baru', 'diterima', 'ditangani'], true);
+    @endphp
+    <div class="card border-0 mb-3 text-white" style="background-color: {{ $sosAktif ? 'var(--gt-danger)' : 'var(--gt-pine)' }};">
+        <div class="card-body py-3 px-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+                <div class="small text-white-50 text-uppercase fw-bold">{{ $sosAktif ? 'SOS Aktif — Perlu Respons' : 'Laporan SOS Selesai' }}</div>
+                <h1 class="h4 fw-bold mb-0 text-white">Laporan Darurat #{{ $laporan->id }}</h1>
+            </div>
+            <a href="{{ route('petugas.sos.index') }}" class="btn btn-outline-light btn-sm rounded-pill px-3">Kembali ke Daftar</a>
+        </div>
     </div>
 
     <div class="card mb-4">

@@ -98,16 +98,58 @@
                         @endforeach
                     </div>
                 </div>
+
+                @if (! empty($cuaca['prakiraan_jam']))
+                    <div class="mt-3">
+                        <div class="gt-label-micro mb-2">Prakiraan 24 Jam (Tiap 1 Jam)</div>
+                        <div class="gt-weather-hourly" role="list" aria-label="Prakiraan cuaca 24 jam">
+                            @foreach ($cuaca['prakiraan_jam'] as $jamItem)
+                                <div class="gt-weather-hour-card" role="listitem">
+                                    <div class="small text-muted gt-num">{{ $jamItem['jam'] }}</div>
+                                    <div class="fw-bold gt-num" style="color: var(--gt-pine);">{{ $jamItem['suhu'] !== null ? round($jamItem['suhu']) . '°C' : '-' }}</div>
+                                    <div class="small text-muted" style="font-size: 0.66rem; line-height: 1.2;">{{ $jamItem['kondisi'] }}</div>
+                                    @if ($jamItem['peluang_hujan'] !== null)
+                                        <div class="small gt-num" style="font-size: 0.66rem; color: var(--gt-info);">{{ $jamItem['peluang_hujan'] }}%</div>
+                                    @endif
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
+
+                @if (! empty($cuaca['prakiraan_harian']))
+                    <div class="mt-3 pt-3 border-top">
+                        <div class="gt-label-micro mb-2">Prakiraan 3 Hari Ke Depan</div>
+                        <div class="d-flex flex-column gap-2">
+                            @foreach ($cuaca['prakiraan_harian'] as $hariItem)
+                                <div class="d-flex justify-content-between align-items-center gap-2 border rounded-3 px-3 py-2 bg-white small">
+                                    <div>
+                                        <div class="fw-semibold gt-num">{{ \Carbon\Carbon::parse($hariItem['tanggal'])->format('d-m-Y') }}</div>
+                                        <div class="text-muted">{{ $hariItem['kondisi'] }}</div>
+                                    </div>
+                                    <div class="text-end gt-num">
+                                        <div class="fw-bold" style="color: var(--gt-pine);">
+                                            {{ $hariItem['suhu_min'] !== null ? round($hariItem['suhu_min']) : '-' }}° &ndash; {{ $hariItem['suhu_max'] !== null ? round($hariItem['suhu_max']) : '-' }}°C
+                                        </div>
+                                        @if ($hariItem['peluang_hujan'] !== null)
+                                            <div class="text-muted">Hujan {{ $hariItem['peluang_hujan'] }}%</div>
+                                        @endif
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
             @else
-                {{-- Weather Telemetry Strip: 4 Parameter Utama ringkas --}}
-                <div class="gt-telemetry-grid mb-2" data-stagger="65">
+                {{-- Weather Telemetry Strip: 4 Parameter Utama (2x2 rapi di kolom sempit) --}}
+                <div class="gt-telemetry-grid is-2col mb-2" data-stagger="65">
                     @foreach ($cuaca['utama'] as $idx => $p)
                         <div class="gt-telemetry-cell" title="{{ $p['konteks'] }}">
                             <div class="d-flex align-items-center gap-2 text-muted small fw-semibold mb-1">
                                 <span style="color: var(--gt-pine);">@include('partials.icon', ['name' => $ikonCuaca[$idx] ?? 'cuaca', 'size' => 16])</span>
                                 <span>{{ $p['label'] }}</span>
                             </div>
-                            <div class="gt-telemetry-value mb-0">
+                            <div class="gt-telemetry-value fs-5 mb-0">
                                 {{ $p['nilai'] }}
                                 @if ($p['satuan'] !== '')
                                     <span class="fs-6 fw-normal text-muted">{{ $p['satuan'] }}</span>

@@ -18,7 +18,20 @@ class User extends Authenticatable
     public const ROLE_PETUGAS = 'petugas_pos';
 
     // role, jalur_id, kode_unik sengaja tidak mass-assignable: ditetapkan sistem, bukan input pengguna.
-    protected $fillable = ['nama', 'email', 'nik', 'no_hp', 'jenis_kelamin', 'password_hash'];
+    protected $fillable = [
+        'nama',
+        'email',
+        'nik',
+        'kewarganegaraan',
+        'jenis_identitas',
+        'file_identitas',
+        'no_hp',
+        'no_hp_darurat',
+        'alamat',
+        'tanggal_lahir',
+        'jenis_kelamin',
+        'password_hash',
+    ];
 
     protected $hidden = ['password_hash', 'remember_token'];
 
@@ -26,6 +39,7 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'tanggal_lahir' => 'date',
             'password_hash' => 'hashed',
         ];
     }
@@ -55,9 +69,14 @@ class User extends Authenticatable
         return $this->role === self::ROLE_PETUGAS;
     }
 
-    /** NIK disamarkan untuk tampilan: hanya 4 digit terakhir. */
+    /** Nomor identitas disamarkan untuk tampilan: hanya 4 karakter terakhir. */
     public function nikSamar(): ?string
     {
-        return $this->nik ? str_repeat('*', 12).substr($this->nik, -4) : null;
+        if (! $this->nik) {
+            return null;
+        }
+        $panjang = strlen($this->nik);
+
+        return str_repeat('*', max(0, $panjang - 4)).substr($this->nik, -4);
     }
 }

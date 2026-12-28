@@ -10,7 +10,7 @@
             'selesai' => 'Selesai',
             'dibatalkan' => 'Dibatalkan',
         ];
-        $adaFilter = $q !== '' || $jalur_naik_id !== '' || $status !== '' || $tanggal_pendakian !== '';
+        $adaFilter = $q !== '' || $status !== '' || $tanggal_pendakian !== '';
     @endphp
 
     <div class="row g-2 mb-3 align-items-center">
@@ -28,27 +28,28 @@
         </div>
     </div>
 
-    <div class="d-flex flex-column gap-2 mb-3">
-        <div class="gt-filter-chips" role="group" aria-label="Filter jalur">
-            <button type="button" wire:click="setJalur('')"
-                class="gt-filter-chip {{ $jalur_naik_id === '' ? 'is-active' : '' }}">Semua Jalur</button>
-            @foreach ($jalurList as $j)
-                <button type="button" wire:click="setJalur('{{ $j->id }}')"
-                    class="gt-filter-chip {{ $jalur_naik_id === (string) $j->id ? 'is-active' : '' }}">
-                    {{ $j->nama_jalur }}
-                </button>
-            @endforeach
-        </div>
-        <div class="gt-filter-chips" role="group" aria-label="Filter status">
-            @foreach ($statusLabel as $st => $label)
-                <button type="button" wire:click="setStatus('{{ $st }}')"
-                    class="gt-filter-chip {{ $status === $st ? 'is-active' : '' }}">
-                    {{ $label }}
-                </button>
-            @endforeach
+    <div class="gt-filter-chips mb-3" role="group" aria-label="Filter status">
+        @foreach ($statusLabel as $st => $label)
+            <button type="button" wire:click="setStatus('{{ $st }}')"
+                class="gt-filter-chip {{ $status === $st ? 'is-active' : '' }}">
+                {{ $label }}
+            </button>
+        @endforeach
+    </div>
+
+    <div wire:loading.block wire:target="q,status,tanggal_pendakian,setStatus,resetFilter,gotoPage,nextPage,previousPage" class="mb-3">
+        <div class="d-flex flex-column gap-2" role="status" aria-busy="true">
+            @for ($i = 0; $i < 3; $i++)
+                <div class="gt-skeleton-card">
+                    <span class="gt-skeleton gt-skeleton-line" style="width: 42%;"></span>
+                    <span class="gt-skeleton gt-skeleton-line" style="width: 78%;"></span>
+                </div>
+            @endfor
+            <span class="visually-hidden">Memuat daftar reservasi...</span>
         </div>
     </div>
 
+    <div wire:loading.remove wire:target="q,status,tanggal_pendakian,setStatus,resetFilter,gotoPage,nextPage,previousPage">
     @if ($reservasi->isEmpty())
         @include('partials.empty-state', [
             'judul' => 'Belum ada data reservasi',
@@ -108,4 +109,5 @@
             {{ $reservasi->links() }}
         </div>
     @endif
+    </div>
 </div>

@@ -2,7 +2,6 @@
 
 namespace App\Livewire\Petugas;
 
-use App\Models\Jalur;
 use App\Models\Reservasi;
 use App\Services\ReservasiExpiryService;
 use Livewire\Attributes\Url;
@@ -19,9 +18,6 @@ class DaftarReservasi extends Component
     public string $q = '';
 
     #[Url(except: '')]
-    public string $jalur_naik_id = '';
-
-    #[Url(except: '')]
     public string $status = '';
 
     #[Url(except: '')]
@@ -29,15 +25,9 @@ class DaftarReservasi extends Component
 
     public function updated(string $property): void
     {
-        if (in_array($property, ['q', 'jalur_naik_id', 'status', 'tanggal_pendakian'], true)) {
+        if (in_array($property, ['q', 'status', 'tanggal_pendakian'], true)) {
             $this->resetPage();
         }
-    }
-
-    public function setJalur(string $jalurId): void
-    {
-        $this->jalur_naik_id = $jalurId;
-        $this->resetPage();
     }
 
     public function setStatus(string $status): void
@@ -48,7 +38,7 @@ class DaftarReservasi extends Component
 
     public function resetFilter(): void
     {
-        $this->reset(['q', 'jalur_naik_id', 'status', 'tanggal_pendakian']);
+        $this->reset(['q', 'status', 'tanggal_pendakian']);
         $this->resetPage();
     }
 
@@ -56,11 +46,14 @@ class DaftarReservasi extends Component
     {
         $expiry->bersihkan();
 
-        $query = Reservasi::with(['jalurNaik', 'jalurTurun', 'pendaki'])->latest('id');
+        $jalurId = auth()->user()?->jalur_id;
 
-        if ($this->jalur_naik_id !== '') {
-            $query->where('jalur_naik_id', (int) $this->jalur_naik_id);
-        }
+        $query = Reservasi::with(['jalurNaik', 'jalurTurun', 'pendaki'])
+            ->where(fn ($q) => $q
+                ->where('jalur_naik_id', $jalurId)
+                ->orWhere('jalur_turun_id', $jalurId))
+            ->latest('id');
+
         if ($this->status !== '') {
             $query->where('status', $this->status);
         }
@@ -77,7 +70,6 @@ class DaftarReservasi extends Component
 
         return view('livewire.petugas.daftar-reservasi', [
             'reservasi' => $query->paginate(20),
-            'jalurList' => Jalur::orderBy('id')->get(),
         ]);
     }
 }

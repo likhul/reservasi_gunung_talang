@@ -146,4 +146,5 @@ Route::middleware(['auth', 'peran:petugas_pos'])->prefix('petugas')->name('petug
 Route::middleware(['auth', 'reservasi.akses:lihat'])->prefix('berkas')->name('berkas.')->group(function () {
     Route::get('/reservasi/{reservasi}/akta-nikah/{dokumen?}', [BerkasController::class, 'aktaNikah'])->name('akta-nikah');
     Route::get('/reservasi/{reservasi}/bukti-transfer/{pembayaran}', [BerkasController::class, 'buktiTransfer'])->name('bukti-transfer');
+    Route::get('/reservasi/{reservasi}/identitas/{anggota}', [BerkasController::class, 'identitasAnggota'])->name('identitas-anggota');
 });

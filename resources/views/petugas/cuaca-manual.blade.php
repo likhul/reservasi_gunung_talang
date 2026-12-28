@@ -4,7 +4,7 @@
 
 @section('content')
     <h1 class="h4 fw-bold mb-1">Informasi Cuaca Manual</h1>
-    <p class="text-muted small mb-3">Cadangan saat data otomatis gagal (maks. 1 aktif, 6 jam).</p>
+    <p class="text-muted small mb-3">Cadangan saat data otomatis gagal.</p>
 
     <div class="card mb-4">
         <div class="card-header bg-white fw-semibold">{{ $aktif ? 'Informasi manual aktif' : 'Buat informasi manual' }}</div>

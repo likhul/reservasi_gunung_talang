@@ -32,7 +32,15 @@ class DashboardController extends Controller
             $j->sisa_kuota_hari_ini = max(0, $efektif - $terpakai);
         });
 
-        return view('pendaki.dashboard', compact('user', 'reservasiAktif', 'jalurHariIni'));
+        $reservasiTerbaru = Reservasi::with(['jalurNaik', 'jalurTurun'])
+            ->where(fn ($q) => $q
+                ->where('pendaki_id', $user->id)
+                ->orWhereHas('anggota', fn ($a) => $a->where('user_id', $user->id)))
+            ->latest('id')
+            ->limit(5)
+            ->get();
+
+        return view('pendaki.dashboard', compact('user', 'reservasiAktif', 'jalurHariIni', 'reservasiTerbaru'));
     }
 
     public function petugas()
@@ -57,7 +65,7 @@ class DashboardController extends Controller
         ];
 
         $hariIni = today();
-        $jalurHariIni = Jalur::with('pengumumanAktif')->orderBy('id')->get()->each(function (Jalur $j) use ($hariIni) {
+        $jalurHariIni = Jalur::with('pengumumanAktif')->whereKey($jalurId)->get()->each(function (Jalur $j) use ($hariIni) {
             $harian = $j->kuotaHarian()->whereDate('tanggal', $hariIni)->first();
             $efektif = $harian?->kuota_maksimal ?? $j->kuota_maksimal_per_hari;
             $terpakai = $harian?->kuota_terpakai ?? 0;

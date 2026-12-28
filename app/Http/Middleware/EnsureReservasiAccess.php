@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Models\Reservasi;
+use App\Services\SosService;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -28,7 +29,13 @@ class EnsureReservasiAccess
         }
 
         $izin = match ($mode) {
-            'lihat' => $user->isPetugas()
+            'lihat' => (
+                $user->isPetugas() && (
+                    $reservasi->jalur_naik_id === $user->jalur_id
+                    || $reservasi->jalur_turun_id === $user->jalur_id
+                    || $reservasi->laporanDarurat()->whereIn('status', SosService::STATUS_AKTIF)->exists()
+                )
+            )
                 || $reservasi->pendaki_id === $user->id
                 || $reservasi->anggota()->where('user_id', $user->id)->exists(),
             'ketua' => ! $user->isPetugas() && $reservasi->pendaki_id === $user->id,

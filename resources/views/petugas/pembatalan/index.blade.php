@@ -25,9 +25,9 @@
                     <div class="col-md">
                         <input type="text" name="catatan_keputusan" maxlength="1000" class="form-control form-control-sm" placeholder="Catatan keputusan (opsional)" aria-label="Catatan keputusan">
                     </div>
-                    <div class="col-auto d-flex gap-1">
-                        <button type="submit" name="keputusan" value="setujui" class="btn btn-danger btn-sm">Setujui Pembatalan</button>
-                        <button type="submit" name="keputusan" value="tolak" class="btn btn-outline-secondary btn-sm">Tolak (Tetap Lunas)</button>
+                    <div class="col-12 col-md-auto d-flex gap-2">
+                        <button type="submit" name="keputusan" value="setujui" class="btn btn-danger btn-sm rounded-pill px-3 flex-grow-1">Setujui Pembatalan</button>
+                        <button type="submit" name="keputusan" value="tolak" class="btn btn-outline-secondary btn-sm rounded-pill px-3 flex-grow-1">Tolak (Tetap Lunas)</button>
                     </div>
                 </form>
             </div>

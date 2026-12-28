@@ -19,7 +19,7 @@ class StatistikController extends Controller
         $tanggalMulai = $data['tanggal_mulai'] ?? today()->startOfMonth()->toDateString();
         $tanggalSelesai = $data['tanggal_selesai'] ?? today()->endOfMonth()->toDateString();
 
-        $jalurList = Jalur::orderBy('id')->get();
+        $jalurList = Jalur::whereKey($request->user()->jalur_id)->get();
 
         $ringkasan = $jalurList->map(function (Jalur $jalur) use ($tanggalMulai, $tanggalSelesai) {
             $base = Reservasi::where('jalur_naik_id', $jalur->id)

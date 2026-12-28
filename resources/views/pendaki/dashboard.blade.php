@@ -1,12 +1,35 @@
 @extends('layouts.app')
 
-@section('title', 'Dasbor Pendaki')
+@section('title', 'Dashboard Pendaki')
 
 @section('content')
-    <div class="mb-4">
-        <h1 class="h4 fw-bold mb-0">Halo, {{ $user->nama }}</h1>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4" data-reveal>
+        <div>
+            <h1 class="h4 fw-bold mb-0">Halo, {{ $user->nama }}</h1>
+        </div>
+        <a href="{{ route('pendaki.reservasi.create') }}" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">+ Buat Reservasi</a>
     </div>
 
+    {{-- Strip Kode Unik Anggota ringkas --}}
+    <div class="card mb-4" style="background: linear-gradient(120deg, var(--gt-pine-dark) 0%, var(--gt-pine) 100%); color: #fff;" data-reveal>
+        <div class="card-body py-3 px-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <div class="small gt-text-on-pine">Kode Unik Anggota</div>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="h4 fw-bold gt-mono mb-0">{{ $user->kode_unik }}</span>
+                    <button type="button" class="btn btn-outline-light btn-sm rounded-pill gt-copy-btn"
+                        data-copy-text="{{ $user->kode_unik }}"
+                        aria-label="Salin Kode Unik Anggota {{ $user->kode_unik }}">Salin</button>
+                </div>
+            </div>
+            <div class="small gt-text-on-pine">
+                NIK: <span class="gt-mono text-white">{{ $user->nikSamar() }}</span> &middot;
+                {{ $user->jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan' }}
+            </div>
+        </div>
+    </div>
+
+    {{-- Tindakan yang Diperlukan (Prioritas #1) --}}
     @if ($reservasiAktif)
         @php
             $aksiUtama = match ($reservasiAktif->status) {
@@ -41,17 +64,17 @@
                         'gaya' => 'btn-primary',
                     ]
                     : [
-                        'judul' => 'Siap Check-in di Basecamp',
-                        'ket' => 'Tunjukkan kode QR reservasi kepada petugas Jalur ' . $reservasiAktif->jalurNaik->nama_jalur . '.',
-                        'url' => route('pendaki.reservasi.show', $reservasiAktif),
-                        'btn' => 'Lihat QR Check-in',
+                        'judul' => 'E-Tiket Siap Digunakan',
+                        'ket' => 'Tunjukkan QR di basecamp Jalur ' . $reservasiAktif->jalurNaik->nama_jalur . '.',
+                        'url' => $reservasiAktif->kode_pemesanan ? route('pendaki.reservasi.etiket', $reservasiAktif) : route('pendaki.reservasi.show', $reservasiAktif),
+                        'btn' => 'Buka E-Tiket',
                         'gaya' => 'btn-primary',
                     ],
                 'pendakian_aktif' => [
                     'judul' => 'Pendakian Sedang Berlangsung',
                     'ket' => 'Tunjukkan QR saat check-out atau gunakan tombol SOS jika darurat.',
-                    'url' => route('pendaki.reservasi.show', $reservasiAktif),
-                    'btn' => 'Lihat QR Check-out',
+                    'url' => $reservasiAktif->kode_pemesanan ? route('pendaki.reservasi.etiket', $reservasiAktif) : route('pendaki.reservasi.show', $reservasiAktif),
+                    'btn' => 'E-Tiket QR',
                     'gaya' => 'btn-primary',
                 ],
                 default => [
@@ -66,14 +89,14 @@
         <section class="card mb-4 border-start border-4" style="border-left-color: var(--gt-pine) !important;" data-reveal>
             <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3 py-3">
                 <div>
-                    <div class="gt-label-micro mb-1">Aksi Berikutnya &middot; {{ $reservasiAktif->kode_pemesanan }}</div>
+                    <div class="gt-label-micro mb-1">Tindakan Diperlukan &middot; {{ $reservasiAktif->kode_pemesanan ?? '#' . $reservasiAktif->id }}</div>
                     <div class="fw-bold">{{ $aksiUtama['judul'] }}</div>
                     <div class="small text-muted">{{ $aksiUtama['ket'] }}</div>
                 </div>
                 <div class="d-flex flex-wrap gap-2">
-                    <a href="{{ $aksiUtama['url'] }}" class="btn {{ $aksiUtama['gaya'] }} btn-sm fw-semibold px-3">{{ $aksiUtama['btn'] }}</a>
+                    <a href="{{ $aksiUtama['url'] }}" class="btn {{ $aksiUtama['gaya'] }} btn-sm rounded-pill px-3 fw-semibold">{{ $aksiUtama['btn'] }}</a>
                     @if ($reservasiAktif->status === 'pendakian_aktif')
-                        <a href="{{ route('pendaki.sos.show', $reservasiAktif) }}" class="btn btn-outline-danger btn-sm fw-semibold">SOS</a>
+                        <a href="{{ route('pendaki.sos.show', $reservasiAktif) }}" class="btn btn-danger btn-sm rounded-pill px-3 fw-semibold">SOS</a>
                     @endif
                 </div>
             </div>
@@ -81,83 +104,80 @@
     @endif
 
     <div class="row g-4 align-items-start">
-        {{-- Kiri (5 kolom): Mountain Pass Identitas Pendaki --}}
-        <div class="col-lg-5" data-reveal>
-            <section class="gt-pass shadow-sm">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <span class="gt-hero-eyebrow">Kartu Identitas Pendaki</span>
-                    <span class="small gt-text-on-pine">Gunung Talang</span>
+        {{-- Kiri (8 kolom): Reservasi Terbaru --}}
+        <div class="col-lg-8" data-reveal>
+            <section class="card mb-4">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <span class="fw-semibold">Reservasi Terbaru</span>
+                    <a href="{{ route('pendaki.reservasi.index') }}" class="small fw-semibold text-decoration-none" style="color: var(--gt-pine);">Lihat Semua &rarr;</a>
                 </div>
-
-                <div class="mb-3">
-                    <div class="small gt-text-on-pine">Kode Unik Anggota</div>
-                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 my-1">
-                        <div class="gt-pass-code gt-mono">{{ $user->kode_unik }}</div>
-                        <button type="button" class="btn btn-outline-light btn-sm gt-copy-btn"
-                            data-copy-text="{{ $user->kode_unik }}"
-                            aria-label="Salin Kode Unik Anggota {{ $user->kode_unik }}">Salin</button>
-                    </div>
-                    <div class="small gt-text-on-pine">Berikan kode ini ke ketua rombongan.</div>
-                </div>
-
-                <div class="border-top border-white border-opacity-25 pt-3 mb-4">
-                    <dl class="row small mb-0">
-                        <dt class="col-5 gt-text-on-pine fw-normal">NIK (disamarkan)</dt>
-                        <dd class="col-7 gt-mono mb-1">{{ $user->nikSamar() }}</dd>
-                        <dt class="col-5 gt-text-on-pine fw-normal">Jenis kelamin</dt>
-                        <dd class="col-7 mb-0">{{ $user->jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan' }}</dd>
-                    </dl>
-                </div>
-
-                <div class="d-grid gap-2">
-                    <a href="{{ route('pendaki.reservasi.create') }}" class="btn btn-light fw-semibold" style="color: var(--gt-pine);">Buat Reservasi Pendakian</a>
-                    <a href="{{ route('pendaki.reservasi.index') }}" class="btn btn-outline-light btn-sm">Lihat Riwayat Reservasi</a>
-                </div>
-            </section>
-        </div>
-
-        {{-- Kanan (7 kolom): Reservasi Aktif + Weather Telemetry Strip --}}
-        <div class="col-lg-7 d-flex flex-column gap-4" data-reveal>
-            @php
-                $langkah = [
-                    'menunggu_verifikasi_dokumen' => 'Akta nikah sedang diperiksa petugas.',
-                    'menunggu_pembayaran' => 'Unggah bukti transfer sebelum batas 24 jam.',
-                    'lunas' => 'Isi Inventory Log, lalu tunjukkan QR saat check-in.',
-                    'menunggu_persetujuan_pembatalan' => 'Menunggu keputusan petugas.',
-                    'pendakian_aktif' => 'Tunjukkan QR saat check-out.',
-                ];
-            @endphp
-            <section class="card">
-                <div class="card-header bg-white fw-semibold">Reservasi Saya</div>
-                @if ($reservasiAktif)
-                    <div class="card-body">
-                        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
-                            <div>
-                                <div class="fw-bold gt-num">{{ $reservasiAktif->tanggal_pendakian->format('d-m-Y') }}</div>
-                                <div class="small text-muted">{{ $reservasiAktif->jalurNaik->nama_jalur }} &rarr; {{ $reservasiAktif->jalurTurun->nama_jalur }} &middot; {{ $reservasiAktif->jumlah_pendaki }} orang</div>
-                            </div>
-                            @include('partials.status-badge', ['status' => $reservasiAktif->status])
-                        </div>
-                        <p class="small mb-3">{{ $langkah[$reservasiAktif->status] ?? '' }}</p>
-                        <a href="{{ route('pendaki.reservasi.show', $reservasiAktif) }}" class="btn btn-primary btn-sm">Buka Detail Reservasi</a>
-                    </div>
-                @else
+                @if ($reservasiTerbaru->isEmpty())
                     <div class="card-body">
                         @include('partials.empty-state', [
                             'ikon' => 'reservasi',
-                            'judul' => 'Belum ada reservasi aktif',
+                            'judul' => 'Belum ada reservasi',
                             'pesan' => 'Siapkan Kode Unik teman satu rombongan (minimal 2 orang).',
                             'ctaLabel' => 'Buat Reservasi Pendakian',
                             'ctaUrl' => route('pendaki.reservasi.create'),
                         ])
                     </div>
+                @else
+                    <div class="table-responsive d-none d-md-block">
+                        <table class="table gt-table align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Kode</th>
+                                    <th>Jalur</th>
+                                    <th>Tanggal</th>
+                                    <th>Status</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($reservasiTerbaru as $r)
+                                    <tr>
+                                        <td class="gt-mono fw-semibold">{{ $r->kode_pemesanan ?? '#' . $r->id }}</td>
+                                        <td>{{ $r->jalurNaik->nama_jalur }} &rarr; {{ $r->jalurTurun->nama_jalur }}</td>
+                                        <td class="gt-num">{{ $r->tanggal_pendakian->format('d-m-Y') }}</td>
+                                        <td>@include('partials.status-badge', ['status' => $r->status])</td>
+                                        <td class="text-end"><a href="{{ route('pendaki.reservasi.show', $r) }}" class="btn btn-outline-primary btn-sm rounded-pill px-3">Detail</a></td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="d-md-none d-flex flex-column gap-2 p-3">
+                        @foreach ($reservasiTerbaru as $r)
+                            <div class="gt-adaptive-item">
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                                    <div>
+                                        <div class="fw-bold gt-mono">{{ $r->kode_pemesanan ?? '#' . $r->id }}</div>
+                                        <div class="small text-muted gt-num">{{ $r->tanggal_pendakian->format('d-m-Y') }} &middot; {{ $r->jalurNaik->nama_jalur }}</div>
+                                    </div>
+                                    @include('partials.status-badge', ['status' => $r->status])
+                                </div>
+                                <a href="{{ route('pendaki.reservasi.show', $r) }}" class="btn btn-outline-primary btn-sm rounded-pill w-100 mt-1">Lihat Detail</a>
+                            </div>
+                        @endforeach
+                    </div>
                 @endif
             </section>
 
-            @include('partials.widget-cuaca')
+            <section class="card" style="background-color: var(--gt-sage-soft); border-color: var(--gt-border);">
+                <div class="card-body py-3 px-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+                    <div>
+                        <div class="fw-bold" style="color: var(--gt-pine);">Siap Mendaki?</div>
+                        <div class="small text-muted">Pastikan dokumen, perlengkapan wajib, dan Inventory Log sudah siap sebelum naik.</div>
+                    </div>
+                    <a href="{{ route('panduan.pemesanan') }}" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">Lihat Panduan &rarr;</a>
+                </div>
+            </section>
+        </div>
 
+        {{-- Kanan (4 kolom): Status Jalur Hari Ini + Cuaca --}}
+        <div class="col-lg-4 d-flex flex-column gap-4" data-reveal>
             <section class="card">
-                <div class="card-header bg-white fw-semibold">Status &amp; Sisa Kuota Jalur Hari Ini</div>
+                <div class="card-header bg-white fw-semibold">Status Jalur Hari Ini</div>
                 <div class="card-body d-flex flex-column gap-2">
                     @foreach ($jalurHariIni as $j)
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 border rounded p-2 px-3">
@@ -177,6 +197,8 @@
                     @endforeach
                 </div>
             </section>
+
+            @include('partials.widget-cuaca')
         </div>
     </div>
 @endsection
